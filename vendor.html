@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NearNest Partner | Vendor Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F5EFE5;
+      color: #1f3329;
+      padding-bottom: 40px;
+    }
+
+    .partner-header {
+      background: #405747;
+      color: #F5EFE5;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+
+    .brand-title {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .partner-badge {
+      background: #C77951;
+      color: #ffffff;
+      font-family: sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .logout-btn {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #F5EFE5;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid #e6ddd0;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(64, 87, 71, 0.08);
+    }
+
+    .auth-card h1 {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      color: #405747;
+      margin: 0 0 6px;
+    }
+
+    .auth-card p {
+      font-size: 13.5px;
+      color: #5e6d63;
+      margin: 0 0 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 12px 0 5px;
+      color: #2c3e32;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d9d2c5;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #405747;
+      color: #F5EFE5;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .switch-link {
+      display: block;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: #C77951;
+      font-weight: 700;
+      background: none;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Online / Offline Bar */
+    .live-bar {
+      background: #ffffff;
+      border: 1px solid #e2d8c7;
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+
+    .live-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1f3329;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background: #2e8540;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(46, 133, 64, 0.2);
+      flex-shrink: 0;
+    }
+
+    .pulse-dot.offline {
+      background: #9aa39d;
+      box-shadow: none;
+    }
+
+    .toggle-online-btn {
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #eaf5eb;
+      color: #1b6935;
+    }
+
+    .toggle-online-btn.offline {
+      background: #f2ece1;
+      color: #637268;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid #e6ddd0;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 19px;
+      color: #405747;
+    }
+
+    .stat-box span {
+      font-size: 12px;
+      color: #637268;
+      font-weight: 600;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      background: #e9e1d3;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px 6px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #4f5e54;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #405747;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .job-card {
+      background: #ffffff;
+      border: 1px solid #e6ddd0;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(64, 87, 71, 0.05);
+    }
+
+    .job-card.confirmed-highlight {
+      border-left: 5px solid #2e8540;
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .order-id {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #637268;
+    }
+
+    .cod-pill {
+      background: #DDE2D2;
+      color: #1f3329;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .job-slot {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1f3329;
+      margin: 0 0 6px;
+    }
+
+    .job-address {
+      font-size: 13.5px;
+      color: #4f5e54;
+      margin: 0 0 12px;
+      line-height: 1.4;
+    }
+
+    .job-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-complete {
+      flex: 1;
+      background: #2e8540;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-call {
+      background: #F6DFD2;
+      color: #C77951;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px dashed #d5cbb9;
+      color: #637268;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="partner-header">
+    <div class="brand-title">
+      NearNest <span class="partner-badge">Partner</span>
+    </div>
+    <div style="display:flex;align-items:center;">
+      <a href="./index.html" style="color:#F5EFE5;font-size:12.5px;text-decoration:underline;margin-right:10px;">← App</a>
+      <button id="logoutBtn" class="logout-btn" style="display:none;">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. VENDOR LOGIN / REGISTER -->
+    <section id="authSection" class="auth-card">
+      <div id="loginBox">
+        <h1>Partner Login</h1>
+        <p>Enter your registered mobile number to view your customer bookings.</p>
+        <form id="vendorLoginForm">
+          <label for="loginPhone">Registered Mobile Number *</label>
+          <input type="tel" id="loginPhone" placeholder="e.g. 9876543210" maxlength="10" pattern="[6-9][0-9]{9}" required>
+          <button type="submit" class="primary-btn">Open Partner Dashboard</button>
+        </form>
+        <button type="button" id="showRegisterBtn" class="switch-link">New Partner? Register Your Service Here</button>
+      </div>
+
+      <div id="registerBox" style="display:none;">
+        <h1>Join NearNest Agra</h1>
+        <p>Register as a verified Electrician, Plumber, or Tech Repair partner.</p>
+        <form id="vendorRegisterForm">
+          <label for="regOwner">Owner Full Name *</label>
+          <input type="text" id="regOwner" placeholder="e.g. Rajesh Sharma" required>
+
+          <label for="regBusiness">Business / Shop Name *</label>
+          <input type="text" id="regBusiness" placeholder="e.g. Agra Quick Electricals" required>
+
+          <label for="regPhone">Mobile Number (WhatsApp Active) *</label>
+          <input type="tel" id="regPhone" placeholder="10-digit number" maxlength="10" pattern="[6-9][0-9]{9}" required>
+
+          <label for="regDesc">Primary Skill / Category *</label>
+          <select id="regDesc" required>
+            <option value="Electrical">Electrical Services</option>
+            <option value="Plumbing">Plumbing Services</option>
+            <option value="Tech Repair">Tech Repair</option>
+          </select>
+
+          <label for="regCity">City</label>
+          <input type="text" id="regCity" value="Agra" required>
+
+          <button type="submit" class="primary-btn">Create Partner Account</button>
+        </form>
+        <button type="button" id="showLoginBtn" class="switch-link">Already registered? Login Here</button>
+      </div>
+
+      <p id="authMsg" style="margin-top:12px;font-size:13.5px;font-weight:600;"></p>
+    </section>
+
+    <!-- 2. ASSIGNED PARTNER DASHBOARD -->
+    <section id="dashboardSection" style="display:none;">
+
+      <div class="live-bar">
+        <div class="live-indicator">
+          <span class="pulse-dot" id="statusDot"></span>
+          <span id="vendorGreeting">Online</span>
+        </div>
+        <button type="button" id="toggleOnlineBtn" class="toggle-online-btn">● Online (Tap to Go Offline)</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <strong id="statUpcomingCount">0</strong>
+          <span>Upcoming Visits</span>
+        </div>
+        <div class="stat-box">
+          <strong id="statEarnings">₹0</strong>
+          <span>COD Collected</span>
+        </div>
+      </div>
+
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" data-tab="upcoming">📅 My Bookings</button>
+        <button type="button" class="tab-btn" data-tab="completed">✅ Completed</button>
+      </div>
+
+      <div id="jobsContainer"></div>
+
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseclient.js"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const VENDOR_KEY = "nearnestVendorSession";
+      let currentVendor = null;
+      let currentTab = "upcoming";
+      let myBookings = [];
+      let audioCtx = null;
+
+      function getSb() {
+        return window.supabaseClient || window._supabase || window.supabase;
+      }
+
+      function unlockAudio() {
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+        } catch {}
+      }
+
+      document.addEventListener("pointerdown", unlockAudio, { once: true });
+      document.addEventListener("keydown", unlockAudio, { once: true });
+
+      function playOrderRing() {
+        try {
+          if (navigator.vibrate) {
+            navigator.vibrate([300, 150, 300, 150, 400]);
+          }
+          unlockAudio();
+          if (!audioCtx) return;
+
+          const notes = [880, 1108.73, 1318.51];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.16);
+            gain.gain.setValueAtTime(0.35, audioCtx.currentTime + idx * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.16 + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + idx * 0.16);
+            osc.stop(audioCtx.currentTime + idx * 0.16 + 0.45);
+          });
+        } catch {}
+      }
+
+      document.getElementById("showRegisterBtn").addEventListener("click", () => {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("registerBox").style.display = "block";
+        document.getElementById("authMsg").textContent = "";
+      });
+
+      document.getElementById("showLoginBtn").addEventListener("click", () => {
+        document.getElementById("registerBox").style.display = "none";
+        document.getElementById("loginBox").style.display = "block";
+        document.getElementById("authMsg").textContent = "";
+      });
+
+      document.getElementById("vendorLoginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        unlockAudio();
+        const sb = getSb();
+        const phone = document.getElementById("loginPhone").value.trim();
+        const msg = document.getElementById("authMsg");
+
+        msg.style.color = "#405747";
+        msg.textContent = "Checking partner account...";
+
+        const { data, error } = await sb
+          .from("providers")
+          .select("*")
+          .eq("phone", phone)
+          .maybeSingle();
+
+        if (error || !data) {
+          msg.style.color = "red";
+          msg.textContent = "Number not found. Please register below.";
+          return;
+        }
+
+        localStorage.setItem(VENDOR_KEY, JSON.stringify(data));
+        startDashboard(data);
+      });
+
+      document.getElementById("vendorRegisterForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        unlockAudio();
+        const sb = getSb();
+        const msg = document.getElementById("authMsg");
+
+        const newProvider = {
+          owner_name: document.getElementById("regOwner").value.trim(),
+          business_name: document.getElementById("regBusiness").value.trim(),
+          phone: document.getElementById("regPhone").value.trim(),
+          description: document.getElementById("regDesc").value,
+          city: document.getElementById("regCity").value.trim() || "Agra",
+          is_verified: true,
+          is_active: true
+        };
+
+        msg.style.color = "#405747";
+        msg.textContent = "Creating partner profile...";
+
+        const { data, error } = await sb
+          .from("providers")
+          .insert([newProvider])
+          .select()
+          .single();
+
+        if (error) {
+          msg.style.color = "red";
+          msg.textContent = "Registration error: " + error.message;
+          return;
+        }
+
+        localStorage.setItem(VENDOR_KEY, JSON.stringify(data));
+        startDashboard(data);
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.removeItem(VENDOR_KEY);
+        location.reload();
+      });
+
+      function updateOnlineUI() {
+        const isOnline = currentVendor.is_active !== false;
+        const dot = document.getElementById("statusDot");
+        const btn = document.getElementById("toggleOnlineBtn");
+        document.getElementById("vendorGreeting").textContent = currentVendor.business_name;
+
+        if (isOnline) {
+          dot.classList.remove("offline");
+          btn.classList.remove("offline");
+          btn.textContent = "● Online (Visible to Customers)";
+        } else {
+          dot.classList.add("offline");
+          btn.classList.add("offline");
+          btn.textContent = "○ Offline (Hidden)";
+        }
+      }
+
+      document.getElementById("toggleOnlineBtn").addEventListener("click", async () => {
+        const sb = getSb();
+        const nextState = !(currentVendor.is_active !== false);
+        const { data, error } = await sb
+          .from("providers")
+          .update({ is_active: nextState })
+          .eq("id", currentVendor.id)
+          .select()
+          .single();
+
+        if (!error && data) {
+          currentVendor = data;
+          localStorage.setItem(VENDOR_KEY, JSON.stringify(data));
+          updateOnlineUI();
+        }
+      });
+
+      async function startDashboard(vendor) {
+        currentVendor = vendor;
+        document.getElementById("authSection").style.display = "none";
+        document.getElementById("dashboardSection").style.display = "block";
+        document.getElementById("logoutBtn").style.display = "inline-block";
+        updateOnlineUI();
+
+        await fetchMyBookings();
+        subscribeRealtimeOrders();
+      }
+
+      async function fetchMyBookings() {
+        const sb = getSb();
+        const { data, error } = await sb
+          .from("bookings")
+          .select("*")
+          .eq("provider_id", currentVendor.id)
+          .order("created_at", { ascending: false });
+
+        if (!error && Array.isArray(data)) {
+          myBookings = data;
+          updateStatsAndRender();
+        }
+      }
+
+      function subscribeRealtimeOrders() {
+        const sb = getSb();
+        if (!sb || typeof sb.channel !== "function") return;
+
+        sb.channel("vendor-assigned-orders")
+          .on("postgres_changes", {
+            event: "INSERT",
+            schema: "public",
+            table: "bookings",
+            filter: `provider_id=eq.${currentVendor.id}`
+          }, (payload) => {
+            playOrderRing();
+            myBookings.unshift(payload.new);
+            currentTab = "upcoming";
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "upcoming"));
+            updateStatsAndRender();
+          })
+          .on("postgres_changes", {
+            event: "UPDATE",
+            schema: "public",
+            table: "bookings",
+            filter: `provider_id=eq.${currentVendor.id}`
+          }, () => {
+            fetchMyBookings();
+          })
+          .subscribe();
+      }
+
+      window.markJobDone = async function(bookingId) {
+        const sb = getSb();
+        const { error } = await sb
+          .from("bookings")
+          .update({ status: "completed" })
+          .eq("id", bookingId);
+
+        if (error) {
+          alert("Could not complete job: " + error.message);
+          return;
+        }
+        await fetchMyBookings();
+      };
+
+      function updateStatsAndRender() {
+        const upcomingJobs = myBookings.filter(b =>
+          ["confirmed", "accepted", "pending", "in_progress"].includes((b.status || "").toLowerCase())
+        );
+        const completedJobs = myBookings.filter(b =>
+          (b.status || "").toLowerCase() === "completed"
+        );
+
+        const totalCash = completedJobs.reduce((sum, b) => sum + Number(b.total_amount || 0), 0);
+
+        document.getElementById("statUpcomingCount").textContent = upcomingJobs.length;
+        document.getElementById("statEarnings").textContent = "₹" + totalCash.toLocaleString("en-IN");
+
+        const container = document.getElementById("jobsContainer");
+        const list = currentTab === "upcoming" ? upcomingJobs : completedJobs;
+
+        if (list.length === 0) {
+          container.innerHTML = `<div class="empty-state">No ${currentTab} bookings assigned to ${currentVendor.business_name} yet.</div>`;
+          return;
+        }
+
+        container.innerHTML = list.map(b => {
+          const amt = "₹" + Number(b.total_amount || 0).toLocaleString("en-IN");
+          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((b.service_address || "") + ", Agra")}`;
+
+          if (currentTab === "upcoming") {
+            return `
+              <div class="job-card confirmed-highlight">
+                <div class="job-top">
+                  <span class="order-id">#${b.booking_number} • Confirmed</span>
+                  <span class="cod-pill">Collect COD: ${amt}</span>
+                </div>
+                <p class="job-slot">👤 ${b.customer_name} • ${b.booking_date} (${b.booking_time})</p>
+                <p class="job-address">📍 ${b.service_address}</p>
+                <div class="job-actions">
+                  <a href="tel:${b.customer_phone}" class="btn-call">📞 Call</a>
+                  <a href="${mapUrl}" target="_blank" class="btn-call">🗺️ Map</a>
+                  <button type="button" class="btn-complete" onclick="markJobDone('${b.id}')">
+                    ✓ Mark Done
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="job-card">
+              <div class="job-top">
+                <span class="order-id">#${b.booking_number}</span>
+                <span class="cod-pill" style="background:#eaf5eb;color:#1b6935;">Paid ${amt}</span>
+              </div>
+              <p class="job-slot">👤 ${b.customer_name}</p>
+              <p class="job-address">📅 Completed on ${b.booking_date} • ${b.service_address}</p>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentTab = btn.dataset.tab;
+          updateStatsAndRender();
+        });
+      });
+
+      const saved = localStorage.getItem(VENDOR_KEY);
+      if (saved) {
+        try {
+          startDashboard(JSON.parse(saved));
+        } catch {}
+      }
+    })();
+  </script>
+</body>
+</html>

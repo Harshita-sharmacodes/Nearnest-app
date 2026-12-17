@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beauty & Spa | NearNest</title>
+  <link rel="stylesheet" href="beauty-spa.css">
+  <link rel="stylesheet" href="common-nav.css">
+  <script src="beauty-spa.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <span class="brand-mark">N</span>
+    <span>NearNest<small>LOCAL SERVICES, CLOSER TO HOME</small></span>
+  </a>
+  <a href="index.html" class="back-link">← Back to Home</a>
+</header>
+
+<main class="page-container">
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">CARE THAT COMES TO YOU</span>
+      <h1>Beauty & Spa</h1>
+      <p>Discover beauty services from your neighbourhood.</p>
+    </div>
+    <span class="demo-tag">DEMO EXPERIENCE</span>
+  </div>
+
+  <div class="service-layout">
+
+    <!-- LEFT: SERVICE CATEGORIES -->
+    <aside class="category-panel">
+      <h2>Select a service</h2>
+      <p class="muted">Explore our beauty services</p>
+      <nav id="categoryList" class="category-list"></nav>
+    </aside>
+
+    <!-- CENTER: BANNER AND PACKAGES -->
+    <section class="main-content">
+      <section class="banner-slider" id="bannerSlider">
+        <div class="banner-content">
+          <span id="bannerKicker" class="banner-kicker"></span>
+          <h2 id="bannerTitle"></h2>
+          <p id="bannerDescription"></p>
+          <button class="primary-button" id="exploreOffer">
+            Explore offers →
+          </button>
+        </div>
+
+        <div class="slider-controls">
+          <button id="prevBanner" aria-label="Previous banner">←</button>
+          <span id="slideCount">01 / 08</span>
+          <button id="nextBanner" aria-label="Next banner">→</button>
+        </div>
+      </section>
+
+      <section class="offers-section" id="offersSection">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">MADE FOR YOUR ME-TIME</span>
+            <h2 id="offersTitle">Popular beauty services</h2>
+            <p id="offersDescription"></p>
+          </div>
+          <span class="offer-count" id="offerCount"></span>
+        </div>
+
+        <div class="offers-grid" id="offersGrid"></div>
+        <p class="price-note">
+          Demo prices only. Actual prices and availability may vary.
+        </p>
+      </section>
+    </section>
+
+    <!-- RIGHT: OFFERS, TRUST AND CART -->
+    <aside class="right-sidebar">
+      <section class="side-card discount-card">
+        <span class="discount-icon">%</span>
+        <div>
+          <strong>Special self-care offers</strong>
+          <p>Explore services for your next salon visit.</p>
+        </div>
+      </section>
+
+      <section class="side-card promise-card">
+        <div class="promise-heading">
+          <h2>NearNest Promise</h2>
+          <span class="promise-seal">N</span>
+        </div>
+        <p>✓ Explore local professionals</p>
+        <p>✓ Discover services in one place</p>
+        <p>✓ Choose services at your convenience</p>
+        <small>Provider details are illustrative in this demo.</small>
+      </section>
+
+      <section class="side-card cart-card">
+        <div class="cart-summary">
+          <div>
+            <span class="muted">Selected service</span>
+            <strong id="cartItem">No service selected</strong>
+          </div>
+          <strong id="cartPrice">₹0</strong>
+        </div>
+        <button id="viewCart" class="cart-button">
+  Proceed to Booking
+</button>
+      </section>
+    </aside>
+
+  </div>
+
+  <section class="bottom-note">
+    <span class="note-icon">✦</span>
+    <div>
+      <strong>Your neighbourhood, your convenience.</strong>
+      <p>NearNest helps you explore local services in one place.</p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- COMMON BOTTOM NAVIGATION -->
+  <nav id="nearnestCommonNav" aria-label="Bottom Navigation">
+    <a href="cart.html" class="nav-btn" data-nav="cart">
+      🛒
+      <span>Add to Cart</span>
+      <small id="commonCartCount">0</small>
+    </a>
+
+    <a href="account.html" class="nav-btn" data-nav="account">
+      👤
+      <span>My Account</span>
+    </a>
+
+    <a href="categories.html" class="nav-btn" data-nav="categories">
+      ☰
+      <span>Categories</span>
+    </a>
+  </nav>
+
+  <!-- COMMON NAVIGATION SCRIPT -->
+  <script src="common-nav.js"></script>
+</body>
+</html>

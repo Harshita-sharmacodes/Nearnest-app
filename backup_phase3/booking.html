@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book your services | NearNest</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #faf7f1;
+      color: #233b30;
+    }
+
+    header {
+      padding: 20px 6%;
+      background: #fffdf9;
+      border-bottom: 1px solid #e8dfd2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    header a {
+      color: #244b39;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+
+    .panel {
+      background: white;
+      padding: 26px;
+      border: 1px solid #e8dfd2;
+      border-radius: 16px;
+      margin-bottom: 22px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 36px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d9d6ce;
+      border-radius: 8px;
+      font: inherit;
+      background: white;
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 16px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 14px 20px;
+      background: #254c39;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #183b2a;
+    }
+
+    .full-button {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .service-row, .vendor {
+      padding: 14px 0;
+      border-bottom: 1px solid #eee8df;
+    }
+
+    .muted {
+      color: #6e786f;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    #vendorsSection {
+      display: none;
+    }
+
+    .vendor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vendor input {
+      width: auto;
+    }
+
+    .vendor-info {
+      flex: 1;
+    }
+
+    .tag {
+      font-size: 12px;
+      background: #edf3e8;
+      border-radius: 20px;
+      padding: 5px 9px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      .panel {
+        padding: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">NearNest</div>
+    <a href="cart.html">← Back to Cart</a>
+  </header>
+
+  <main>
+    <h1>Book your services</h1>
+    <p class="muted">
+      Apni details bharein for all selected services. Details submit karne ke baad hi
+      available service providers dikhaye jayenge.
+    </p>
+
+    <section class="panel">
+      <h2>Your cart</h2>
+      <div id="cartList"></div>
+      <h3 id="cartTotal">Total: ₹0</h3>
+    </section>
+
+    <form id="bookingForm" class="panel">
+      <h2>Your details</h2>
+
+      <div class="form-grid">
+        <div>
+          <label for="customerName">Full name *</label>
+          <input id="customerName" name="customerName"
+            required maxlength="80" autocomplete="name">
+        </div>
+
+        <div>
+          <label for="mobile">Mobile number *</label>
+          <input id="mobile" name="mobile" type="tel"
+            required pattern="[6-9][0-9]{9}"
+            maxlength="10" inputmode="numeric"
+            placeholder="10-digit mobile number"
+            autocomplete="tel">
+        </div>
+
+        <div>
+          <label for="area">Area / locality *</label>
+          <input id="area" name="area" required
+            maxlength="100"
+            placeholder="e.g. Shastri Nagar">
+        </div>
+
+        <div>
+          <label for="city">City *</label>
+          <input id="city" name="city" required
+            maxlength="80" placeholder="Your city">
+        </div>
+      </div>
+
+      <label for="address">Full address *</label>
+      <textarea id="address" name="address" required
+        maxlength="400"
+        placeholder="House number, street, landmark"></textarea>
+
+      <div class="form-grid">
+        <div>
+          <label for="date">Preferred date *</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+
+        <div>
+          <label for="time">Preferred time *</label>
+          <select id="time" name="time" required>
+            <option value="">Choose a time</option>
+            <option>09:00 AM - 11:00 AM</option>
+            <option>11:00 AM - 01:00 PM</option>
+            <option>01:00 PM - 03:00 PM</option>
+            <option>03:00 PM - 05:00 PM</option>
+            <option>05:00 PM - 07:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="full-button" type="submit">
+        Find matching providers
+      </button>
+
+      <p id="message" role="status"></p>
+    </form>
+
+    <section id="vendorsSection" class="panel">
+      <h2>Providers for your area</h2>
+      <p class="muted">
+        Sample listings — these providers are not verified.
+        Availability has not been confirmed.
+      </p>
+
+      <div id="vendorsList"></div>
+
+      <button id="confirmBooking" class="full-button" type="button">
+        Continue with selected provider
+      </button>
+
+      <p id="bookingSummary" class="muted"></p>
+    </section>
+  </main>
+
+  <script>
+    const cart = JSON.parse(
+      sessionStorage.getItem("nearNestCart") || "[]"
+    );
+
+    const cartList = document.getElementById("cartList");
+    const cartTotal = document.getElementById("cartTotal");
+    const bookingForm = document.getElementById("bookingForm");
+    const vendorsSection = document.getElementById("vendorsSection");
+    const vendorsList = document.getElementById("vendorsList");
+    const message = document.getElementById("message");
+
+    const money = amount =>
+      "₹" + amount.toLocaleString("en-IN");
+
+    const total = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    if (cart.length) {
+      cartList.innerHTML = cart.map(item => `
+        <div class="service-row">
+          <strong>${escapeHTML(item.name)}</strong>
+          <div class="muted">
+            Quantity: ${Number(item.quantity) || 1}
+            · ${money(Number(item.price) || 0)} each
+          </div>
+        </div>
+      `).join("");
+
+      cartTotal.textContent = "Total: " + money(total);
+    } else {
+      cartList.textContent = "Your cart is empty.";
+      cartTotal.textContent = "Total: ₹0";
+      message.textContent =
+        "Please return to Beauty & Spa and add a service first.";
+      bookingForm.querySelector("button[type=submit]").disabled = true;
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    const dateInput = document.getElementById("date");
+    const today = new Date();
+    dateInput.min = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    let customerDetails = null;
+    let selectedProvider = null;
+
+    bookingForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!cart.length) {
+        message.textContent = "Your cart is empty.";
+        return;
+      }
+
+      customerDetails = Object.fromEntries(
+        new FormData(bookingForm).entries()
+      );
+
+      // Illustrative sample providers only.
+      // Replace with real database search before launch.
+      const sampleProviders = [
+        {
+          id: "sample-1",
+          name: "NearNest Beauty Partner 1",
+          area: customerDetails.area,
+          services: cart.map(item => item.name),
+          note: "Sample listing — not verified"
+        },
+        {
+          id: "sample-2",
+          name: "NearNest Beauty Partner 2",
+          area: customerDetails.area,
+          services: cart.map(item => item.name),
+          note: "Sample listing — not verified"
+        }
+      ];
+
+      vendorsList.innerHTML = sampleProviders.map(provider => `
+        <label class="vendor">
+          <input type="radio" name="provider"
+            value="${provider.id}" required>
+          <span class="vendor-info">
+            <strong>${escapeHTML(provider.name)}</strong><br>
+            <span class="muted">
+              Area: ${escapeHTML(provider.area)}
+            </span><br>
+            <span class="tag">${provider.note}</span>
+          </span>
+        </label>
+      `).join("");
+
+      vendorsSection.style.display = "block";
+      vendorsSection.scrollIntoView({ behavior: "smooth" });
+      message.textContent =
+        "Details captured for this session. Sample providers shown below.";
+    });
+
+    document.getElementById("confirmBooking")
+      .addEventListener("click", () => {
+        const chosen = document.querySelector(
+          'input[name="provider"]:checked'
+        );
+
+        const summary = document.getElementById("bookingSummary");
+
+        if (!chosen) {
+          summary.textContent = "Please select a provider first.";
+          return;
+        }
+
+        selectedProvider = chosen.value;
+
+        summary.textContent =
+          "Selection prepared for " +
+          chosen.parentElement.querySelector("strong").textContent +
+          ". Total: " + money(total) +
+          ". This is not a confirmed booking; connect a backend to save and confirm bookings.";
+
+        // No real booking is created or payment taken here.
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrical Services | NearNest</title>
+  <link rel="stylesheet" href="./electriacal.css">
+  <link rel="stylesheet" href="common-nav.css">
+  <script src="electrical.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">N</span>
+      <span>Near<span class="brand-accent">Nest</span></span>
+    </a>
+    <a class="back-link" href="index.html">← Back to Home</a>
+  </header>
+
+  <main class="page">
+
+    <section class="banner" aria-label="Electrical service highlights">
+      <div class="banner-track" id="bannerTrack">
+        <!-- Slides are created by electrical.js -->
+      </div>
+      <button class="banner-arrow prev" id="prevBanner"
+        type="button" aria-label="Previous banner">‹</button>
+      <button class="banner-arrow next" id="nextBanner"
+        type="button" aria-label="Next banner">›</button>
+      <div class="banner-footer">
+        <div class="banner-dots" id="bannerDots"></div>
+        <span id="slideCount">01 / 07</span>
+      </div>
+    </section>
+
+    <section class="category-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">WHAT DO YOU NEED?</p>
+          <h2>Explore electrical services</h2>
+        </div>
+      </div>
+      <div class="category-list" id="categoryList"></div>
+    </section>
+
+    <section class="services-layout">
+      <div class="services-main">
+        <div class="offers-heading">
+          <div>
+            <p class="eyebrow">PROFESSIONAL HELP AT HOME</p>
+            <h2 id="offersTitle">All Electrical Services</h2>
+            <p id="offersDescription">Choose a service to get started.</p>
+          </div>
+          <span class="service-count" id="offerCount">0 services</span>
+        </div>
+        <div class="offers-grid" id="offersGrid"></div>
+        <p class="price-note">
+          Prices shown are sample estimates and may vary after provider confirmation.
+        </p>
+      </div>
+
+      <aside class="booking-panel">
+        <div class="panel-icon">⚡</div>
+        <h2>Your selection</h2>
+        <p class="panel-subtitle">Choose an electrical service to continue.</p>
+
+        <div class="cart-empty" id="cartEmpty">
+          <span>🔌</span>
+          <p>Your selected service will appear here.</p>
+        </div>
+
+        <div class="cart-item" id="cartItem" hidden>
+          <div class="cart-item-info">
+            <strong id="cartServiceName"></strong>
+            <span id="cartCategory"></span>
+          </div>
+          <strong class="cart-price" id="cartPrice">₹0</strong>
+        </div>
+
+        <div class="price-row">
+          <span>Estimated total</span>
+          <strong id="cartTotal">₹0</strong>
+        </div>
+        <button class="continue-btn" id="viewCart" type="button" disabled>
+          Continue to booking →
+        </button>
+        <p class="secure-note">✓ Booking details will be passed to the next page.</p>
+      </aside>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark">N</span>
+      <span>Near<span class="brand-accent">Nest</span></span>
+    </a>
+    <p>Local help. Right at home.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabaseClient.js"></script>
+<script src="electrical.js" defer></script>
+    <!-- COMMON BOTTOM NAVIGATION -->
+  <nav id="nearnestCommonNav" aria-label="Bottom Navigation">
+    <a href="cart.html" class="nav-btn" data-nav="cart">
+      🛒
+      <span>Add to Cart</span>
+      <small id="commonCartCount">0</small>
+    </a>
+
+    <a href="account.html" class="nav-btn" data-nav="account">
+      👤
+      <span>My Account</span>
+    </a>
+
+    <a href="categories.html" class="nav-btn" data-nav="categories">
+      ☰
+      <span>Categories</span>
+    </a>
+  </nav>
+
+  <!-- COMMON NAVIGATION SCRIPT -->
+  <script src="common-nav.js"></script>
+</body>
+</html>

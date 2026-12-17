@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | NearNest</title>
+  <link rel="stylesheet" href="common-nav.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: #faf7f1;
+      color: #233b30;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding-bottom: 80px;
+    }
+    .account-container {
+      max-width: 650px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    
+    /* Urban Company Style Header Banner */
+    .profile-banner-card {
+      background: #ffffff;
+      border: 1px solid #e8dfd2;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .user-info-box { display: flex; align-items: center; gap: 14px; }
+    .user-avatar-circle {
+      width: 48px;
+      height: 48px;
+      background: #254c39;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .user-text h2 { margin: 0 0 2px; font-size: 18px; font-family: Georgia, serif; }
+    .user-text p { margin: 0; color: #6e786f; font-size: 14px; }
+
+    /* Section Cards */
+    .uc-card {
+      background: #ffffff;
+      border: 1px solid #e8dfd2;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .uc-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #f2ece1;
+      padding-bottom: 10px;
+    }
+    .uc-card-header h3 { margin: 0; font-size: 17px; color: #254c39; }
+    
+    /* Booking History Card */
+    .booking-item-card {
+      background: #fdfbf7;
+      border: 1px solid #ebd9c3;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .booking-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .status-badge-confirmed {
+      background: #eaf5eb;
+      color: #1b6935;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 10px;
+    }
+
+    /* Address Cards */
+    .address-card-item {
+      border: 1px solid #e8dfd2;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fffdf9;
+    }
+    
+    .btn-action-link {
+      background: none;
+      border: none;
+      color: #254c39;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: underline;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="full-page-header">
+    <a href="index.html" class="full-page-brand">Near<span class="brand-nest">Nest</span></a>
+    <a href="index.html" class="full-page-back">← Back to Home</a>
+  </header>
+
+  <main class="account-container">
+    
+    <!-- 1. USER PROFILE HEADER CARD -->
+    <section class="profile-banner-card">
+      <div class="user-info-box">
+        <div id="userAvatar" class="user-avatar-circle">👤</div>
+        <div class="user-text">
+          <h2 id="userNameText">Harshita Sharma</h2>
+          <p id="userPhoneText">📞 +91 7839738837</p>
+        </div>
+      </div>
+      <button type="button" id="editProfileToggle" class="btn-action-link">Edit</button>
+    </section>
+
+    <!-- INLINE EDIT FORM (Hidden by default) -->
+    <section id="editProfileSection" class="uc-card" style="display: none;">
+      <div class="uc-card-header">
+        <h3>Edit Profile Details</h3>
+      </div>
+      <form id="profileForm">
+        <div style="margin-bottom: 12px;">
+          <label style="display:block;font-size:13px;font-weight:bold;margin-bottom:4px;">Full Name</label>
+          <input type="text" id="profName" style="width:100%;padding:10px;border:1px solid #d9d6ce;border-radius:8px;" required>
+        </div>
+        <div style="margin-bottom: 12px;">
+          <label style="display:block;font-size:13px;font-weight:bold;margin-bottom:4px;">Mobile Number</label>
+          <input type="tel" id="profMobile" style="width:100%;padding:10px;border:1px solid #d9d6ce;border-radius:8px;" pattern="[6-9][0-9]{9}" maxlength="10" required>
+        </div>
+        <button type="submit" style="background:#254c39;color:white;border:none;padding:10px 18px;border-radius:8px;font-weight:bold;cursor:pointer;">Save Profile</button>
+      </form>
+    </section>
+
+    <!-- 2. RECENT BOOKINGS CARD -->
+    <section class="uc-card">
+      <div class="uc-card-header">
+        <h3>📦 My Bookings</h3>
+      </div>
+      <div id="bookingsListContainer">
+        <p style="color:#6e786f;font-size:14px;">Loading order history...</p>
+      </div>
+    </section>
+
+    <!-- 3. SAVED ADDRESSES CARD -->
+    <section class="uc-card">
+      <div class="uc-card-header">
+        <h3>📍 Saved Addresses</h3>
+        <button type="button" id="addNewAddrBtn" class="btn-action-link">+ Add New</button>
+      </div>
+
+      <!-- Address Inline Form -->
+      <div id="addressFormBox" style="display:none;background:#fdfbf7;border:1px solid #ebd9c3;border-radius:10px;padding:14px;margin-bottom:12px;">
+        <form id="addressForm">
+          <input type="text" id="addrLabel" placeholder="Address Label (e.g. Home, Office)" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #ccc;border-radius:6px;" required>
+          <textarea id="addrFull" placeholder="House No, Building, Landmark" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #ccc;border-radius:6px;" required></textarea>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <input type="text" id="addrArea" placeholder="Locality / Area" style="padding:8px;border:1px solid #ccc;border-radius:6px;" required>
+            <input type="text" id="addrPincode" placeholder="PIN Code" maxlength="6" style="padding:8px;border:1px solid #ccc;border-radius:6px;" required>
+          </div>
+          <button type="submit" style="background:#254c39;color:white;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:bold;">Save Address</button>
+          <button type="button" id="cancelAddrBtn" style="background:none;border:none;color:#666;cursor:pointer;margin-left:8px;">Cancel</button>
+        </form>
+      </div>
+
+      <div id="addressListContainer"></div>
+    </section>
+
+    <!-- 4. PARTNER ENTRY CARD -->
+    <div style="margin: 24px 16px; padding: 14px 16px; background: #F5EFE5; border: 1px solid #D8CFC2; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+      <div>
+        <div style="font-size: 14px; font-weight: 700; color: #405747;">NearNest Service Partner</div>
+        <div style="font-size: 12px; color: #5e6d63;">Login or register to manage service bookings</div>
+      </div>
+      <a href="./vendor.html" style="padding: 9px 14px; background: #405747; color: #F5EFE5; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;">Partner Login</a>
+    </div>
+
+  </main>
+
+  <!-- COMMON BOTTOM NAVIGATION -->
+  <nav id="nearnestCommonNav" aria-label="Bottom Navigation"></nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseclient.js"></script>
+  <script src="common-nav.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const editToggle = document.getElementById("editProfileToggle");
+      const editSection = document.getElementById("editProfileSection");
+      const profileForm = document.getElementById("profileForm");
+
+      // 1. Profile Load
+      function loadProfile() {
+        const prof = window.NearNestAccount ? window.NearNestAccount.getProfile() : {};
+        if (prof.fullName) {
+          document.getElementById("userNameText").textContent = prof.fullName;
+          document.getElementById("userAvatar").textContent = prof.fullName.charAt(0).toUpperCase();
+          document.getElementById("profName").value = prof.fullName;
+        }
+        if (prof.mobile) {
+          document.getElementById("userPhoneText").textContent = "📞 +91 " + prof.mobile;
+          document.getElementById("profMobile").value = prof.mobile;
+        }
+      }
+
+      editToggle.addEventListener("click", () => {
+        editSection.style.display = editSection.style.display === "none" ? "block" : "none";
+      });
+
+      profileForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const updated = {
+          fullName: document.getElementById("profName").value.trim(),
+          mobile: document.getElementById("profMobile").value.trim(),
+          city: "Agra"
+        };
+        window.NearNestAccount.saveProfile(updated);
+        editSection.style.display = "none";
+        loadProfile();
+      });
+
+      // 2. Load Bookings (Supabase + Local Fallback Sync)
+      async function loadBookings() {
+        const container = document.getElementById("bookingsListContainer");
+        const prof = window.NearNestAccount ? window.NearNestAccount.getProfile() : {};
+        const sb = window.supabaseClient || window._supabase || window.supabase;
+
+        let localOrders = [];
+        try {
+          localOrders = JSON.parse(localStorage.getItem("nearnestBookingHistory") || "[]");
+        } catch (e) {
+          localOrders = [];
+        }
+
+        let dbOrders = [];
+        if (sb && typeof sb.from === "function" && prof.mobile) {
+          try {
+            const { data } = await sb
+              .from('bookings')
+              .select('*')
+              .eq('customer_phone', prof.mobile)
+              .order('created_at', { ascending: false });
+            if (Array.isArray(data)) dbOrders = data;
+          } catch (e) {
+            console.log("Supabase fetch error:", e);
+          }
+        }
+
+        const mergedMap = new Map();
+        [...dbOrders, ...localOrders].forEach(item => {
+          const key = item.booking_number || item.booking_id;
+          if (key && !mergedMap.has(key)) {
+            mergedMap.set(key, item);
+          }
+        });
+
+        const bookings = Array.from(mergedMap.values());
+
+        if (bookings.length === 0) {
+          container.innerHTML = `<p style="color:#6e786f;font-size:14px;margin:0;">No bookings yet. Book a service to see order updates!</p>`;
+          return;
+        }
+
+        container.innerHTML = bookings.map(b => `
+          <div class="booking-item-card">
+            <div class="booking-item-header">
+              <strong>Order #${b.booking_number || 'NN-BOOKING'}</strong>
+              <span class="status-badge-confirmed">${b.status || 'Confirmed'}</span>
+            </div>
+            <p style="margin:4px 0;font-size:13px;color:#444;">📅 Slot: ${b.booking_date} (${b.booking_time})</p>
+            <p style="margin:4px 0;font-size:14px;font-weight:bold;color:#254c39;">Total (COD): ₹${Number(b.total_amount || 0).toLocaleString("en-IN")}</p>
+          </div>
+        `).join("");
+      }
+
+      // 3. Address Management (Deduplicated)
+      function renderAddresses() {
+        const rawAddresses = window.NearNestAccount ? window.NearNestAccount.getAddresses() : [];
+        const container = document.getElementById("addressListContainer");
+
+        const seen = new Set();
+        const addresses = rawAddresses.filter(a => {
+          const key = (a.fullAddress || "").trim().toLowerCase();
+          if (!key || seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+
+        if (addresses.length !== rawAddresses.length) {
+          localStorage.setItem("nearnestSavedAddresses", JSON.stringify(addresses));
+        }
+
+        if (addresses.length === 0) {
+          container.innerHTML = `<p style="color:#6e786f;font-size:14px;margin:0;">No addresses saved yet.</p>`;
+          return;
+        }
+
+        container.innerHTML = addresses.map(a => `
+          <div class="address-card-item">
+            <strong>📍 ${a.label || 'Home'}</strong> ${a.isDefault ? '<span style="color:#1b6935;font-size:11px;font-weight:bold;">(Default)</span>' : ''}
+            <p style="margin:4px 0;font-size:13px;color:#444;">${a.fullAddress}</p>
+            <small style="color:#6e786f;">${a.area ? a.area + ', ' : ''}Agra - ${a.pincode || '282001'}</small>
+          </div>
+        `).join("");
+      }
+
+      document.getElementById("addNewAddrBtn").addEventListener("click", () => {
+        document.getElementById("addressFormBox").style.display = "block";
+      });
+      document.getElementById("cancelAddrBtn").addEventListener("click", () => {
+        document.getElementById("addressFormBox").style.display = "none";
+      });
+      document.getElementById("addressForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        window.NearNestAccount.saveAddress({
+          label: document.getElementById("addrLabel").value,
+          fullAddress: document.getElementById("addrFull").value,
+          area: document.getElementById("addrArea").value,
+          pincode: document.getElementById("addrPincode").value,
+          city: "Agra"
+        });
+        document.getElementById("addressFormBox").style.display = "none";
+        renderAddresses();
+      });
+
+      loadProfile();
+      loadBookings();
+      renderAddresses();
+    });
+  </script>
+</body>
+</html>

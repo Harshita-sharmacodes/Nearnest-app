@@ -1,0 +1,16 @@
+{
+  "name": "NearNest - Home Services",
+  "short_name": "NearNest",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5EFE5",
+  "theme_color": "#405747",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23405747'/%3E%3Cpath d='M256 116L116 232h44v152h192V232h44L256 116z' fill='%23F5EFE5'/%3E%3Ccircle cx='256' cy='278' r='44' fill='%23C77951'/%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

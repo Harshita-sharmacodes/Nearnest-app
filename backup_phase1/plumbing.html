@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plumbing Services | NearNest</title>
+  <link rel="stylesheet" href="./plumbing.css">
+  <script src="./plumbing.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">N</span>
+      <span>Near<span class="brand-accent">Nest</span></span>
+    </a>
+    <a class="back-link" href="index.html">← Back to Home</a>
+  </header>
+
+  <main class="page">
+    <section class="banner" aria-label="Plumbing service highlights">
+      <div class="banner-track" id="bannerTrack"></div>
+      <button class="banner-arrow prev" id="prevBanner" type="button"
+        aria-label="Previous banner">‹</button>
+      <button class="banner-arrow next" id="nextBanner" type="button"
+        aria-label="Next banner">›</button>
+      <div class="banner-footer">
+        <div class="banner-dots" id="bannerDots"></div>
+        <span id="slideCount">01 / 07</span>
+      </div>
+    </section>
+
+    <section class="category-section">
+      <div class="section-heading">
+        <p class="eyebrow">WHAT DO YOU NEED?</p>
+        <h2>Explore plumbing services</h2>
+      </div>
+      <div class="category-list" id="categoryList"></div>
+    </section>
+
+    <section class="services-layout">
+      <div class="services-main">
+        <div class="offers-heading">
+          <div>
+            <p class="eyebrow">PROFESSIONAL HELP AT HOME</p>
+            <h2 id="offersTitle">All Plumbing Services</h2>
+            <p id="offersDescription">Choose a service to get started.</p>
+          </div>
+          <span class="service-count" id="offerCount">0 services</span>
+        </div>
+
+        <div class="offers-grid" id="offersGrid"></div>
+        <p class="price-note">
+          Prices are sample estimates and may vary after provider confirmation.
+        </p>
+      </div>
+
+      <aside class="booking-panel">
+        <div class="panel-icon">🔧</div>
+        <h2>Your selection</h2>
+        <p class="panel-subtitle">Choose a plumbing service to continue.</p>
+
+        <div class="cart-empty" id="cartEmpty">
+          <span>🚰</span>
+          <p>Your selected service will appear here.</p>
+        </div>
+
+        <div class="cart-item" id="cartItem" hidden>
+          <div class="cart-item-info">
+            <strong id="cartServiceName"></strong>
+            <span id="cartCategory"></span>
+          </div>
+          <strong class="cart-price" id="cartPrice">₹0</strong>
+        </div>
+
+        <div class="price-row">
+          <span>Estimated total</span>
+          <strong id="cartTotal">₹0</strong>
+        </div>
+
+        <button class="continue-btn" id="viewCart" type="button" disabled>
+          Continue to booking →
+        </button>
+        <p class="secure-note">✓ Your selected service will be passed to booking.</p>
+      </aside>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark">N</span>
+      <span>Near<span class="brand-accent">Nest</span></span>
+    </a>
+    <p>Local help. Right at home.</p>
+  </footer>
+</body>
+</html>
+

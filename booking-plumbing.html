@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Plumbing Service | NearNest</title>
+
+  <style>
+    :root {
+      --green: #287a4b;
+      --green-dark: #185b36;
+      --cream: #f7f6ed;
+      --white: #ffffff;
+      --text: #26352b;
+      --muted: #6b776e;
+      --border: #e0e7df;
+      --red: #b42318;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    a {
+      color: var(--green-dark);
+      text-decoration: none;
+    }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 17px 5%;
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .logo span {
+      color: #d69c32;
+    }
+
+    .back-link {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .page {
+      width: min(1100px, 92%);
+      margin: 32px auto 50px;
+    }
+
+    .intro {
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: clamp(27px, 4vw, 38px);
+    }
+
+    .intro p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 5px 20px rgba(25, 65, 38, 0.04);
+      min-width: 0;
+    }
+
+    .panel h2 {
+      font-size: 20px;
+      margin: 0 0 18px;
+    }
+
+    .service-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-row:last-child {
+      border-bottom: 0;
+    }
+
+    .service-name {
+      font-weight: 700;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .service-category {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .service-price {
+      white-space: nowrap;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      margin-top: 8px;
+      border-top: 2px solid var(--border);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .note {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d5ded5;
+      border-radius: 9px;
+      background: white;
+      font: inherit;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(40, 122, 75, 0.1);
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 14px 18px;
+      background: var(--green);
+      color: white;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--green-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .secondary-btn {
+      margin-top: 10px;
+      background: #edf4ed;
+      color: var(--green-dark);
+    }
+
+    .secondary-btn:hover {
+      background: #e1eee2;
+    }
+
+    .message {
+      display: none;
+      margin-top: 16px;
+      border-radius: 10px;
+      padding: 14px;
+      line-height: 1.6;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .message.success {
+      display: block;
+      color: var(--green-dark);
+      background: #eaf5eb;
+      border: 1px solid #c8e5cc;
+    }
+
+    .message.error {
+      display: block;
+      color: var(--red);
+      background: #fff0ee;
+      border: 1px solid #f3cfca;
+    }
+
+    .provider-list {
+      margin-top: 22px;
+    }
+
+    .provider {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .provider h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .provider p {
+      margin: 5px 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .provider .btn {
+      margin-top: 10px;
+      padding: 11px;
+      font-size: 13px;
+    }
+
+    .provider.selected {
+      border: 2px solid var(--green);
+      background: #f3faf3;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .page {
+        margin-top: 24px;
+      }
+
+      .panel {
+        padding: 19px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .two-columns {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .topbar {
+        padding: 14px 4%;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="plumbing.html">Near<span>Nest</span></a>
+      <a class="back-link" href="plumbing.html">← Back to Plumbing Services</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <div class="eyebrow">NearNest Plumbing</div>
+      <h1>Book your plumbing service</h1>
+      <p>Review your selected services and enter your details to continue.</p>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Your plumbing cart</h2>
+
+        <div id="servicesList"></div>
+
+        <div class="total-row">
+          <span>Estimated total</span>
+          <span id="totalPrice">₹0</span>
+        </div>
+
+        <p class="note">
+          Prices are sample estimates. Final charges may vary after inspection
+          and confirmation by the service provider.
+        </p>
+
+        <button class="btn secondary-btn" type="button"
+          onclick="window.location.href='plumbing.html'">
+          + Add or change services
+        </button>
+      </section>
+
+      <section class="panel">
+        <h2>Your details</h2>
+
+        <form id="bookingForm">
+          <div class="field">
+            <label for="customerName">Full name *</label>
+            <input id="customerName" name="customerName"
+              type="text" autocomplete="name" required
+              placeholder="Enter your full name">
+          </div>
+
+          <div class="field">
+            <label for="phone">Mobile number *</label>
+            <input id="phone" name="phone" type="tel"
+              autocomplete="tel" inputmode="numeric"
+              pattern="[0-9]{10}" maxlength="10" required
+              placeholder="10-digit mobile number">
+          </div>
+
+          <div class="field">
+            <label for="address">Service address *</label>
+            <textarea id="address" name="address"
+              autocomplete="street-address" required
+              placeholder="House number, street, locality, city"></textarea>
+          </div>
+
+          <div class="two-columns">
+            <div class="field">
+              <label for="bookingDate">Preferred date *</label>
+              <input id="bookingDate" name="bookingDate"
+                type="date" required>
+            </div>
+
+            <div class="field">
+              <label for="bookingTime">Preferred time *</label>
+              <select id="bookingTime" name="bookingTime" required>
+                <option value="">Select time</option>
+                <option value="9 AM - 12 PM">9 AM - 12 PM</option>
+                <option value="12 PM - 3 PM">12 PM - 3 PM</option>
+                <option value="3 PM - 6 PM">3 PM - 6 PM</option>
+                <option value="6 PM - 9 PM">6 PM - 9 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="problem">Plumbing problem details (optional)</label>
+            <textarea id="problem" name="problem"
+              placeholder="Describe the problem or special instructions"></textarea>
+          </div>
+
+          <button class="btn" type="submit">
+            Continue to provider selection
+          </button>
+
+          <div id="formMessage" class="message" role="status"
+            aria-live="polite"></div>
+        </form>
+      </section>
+    </div>
+
+    <section class="panel provider-list">
+      <h2>Sample service providers</h2>
+      <p class="note">
+        These are demonstration entries, not verified providers.
+        No real booking is submitted from this prototype.
+      </p>
+
+      <div id="providersList">
+        <p class="note">Enter your details and continue to view the sample providers.</p>
+      </div>
+
+      <div id="confirmation" class="message" role="status"
+        aria-live="polite"></div>
+    </section>
+
+    <p class="footer-note">
+      NearNest plumbing booking demo. Provider availability and actual
+      appointments require a connected booking backend.
+    </p>
+  </main>
+
+  <script>
+    const servicesList = document.getElementById("servicesList");
+    const totalPrice = document.getElementById("totalPrice");
+    const bookingForm = document.getElementById("bookingForm");
+    const formMessage = document.getElementById("formMessage");
+    const providersList = document.getElementById("providersList");
+    const confirmation = document.getElementById("confirmation");
+
+    const money = amount =>
+      new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0
+      }).format(amount);
+
+    let bookingData = null;
+    let chosenProvider = null;
+
+    function showMessage(element, message, type) {
+      element.textContent = message;
+      element.className = "message " + type;
+    }
+
+    function loadBooking() {
+      try {
+        const saved = sessionStorage.getItem("nearnestPlumbingBooking");
+
+        if (saved) {
+          bookingData = JSON.parse(saved);
+        }
+      } catch (error) {
+        bookingData = null;
+      }
+
+      if (!bookingData) {
+        const params = new URLSearchParams(window.location.search);
+
+        const serviceNames = params.get("service") || "";
+        const servicesParam = params.get("services");
+
+        let services = [];
+
+        try {
+          services = JSON.parse(servicesParam || "[]");
+        } catch (error) {
+          services = [];
+        }
+
+        if (services.length === 0 && serviceNames) {
+          services = serviceNames.split(",").map(name => ({
+            service: name.trim(),
+            category: "Plumbing",
+            startingPrice: 0
+          }));
+        }
+
+        bookingData = {
+          services,
+          service: serviceNames,
+          category: "Plumbing",
+          startingPrice: Number(params.get("price") || 0),
+          source: "plumbing"
+        };
+      }
+
+      const items = Array.isArray(bookingData.services)
+        ? bookingData.services
+        : [];
+
+      if (items.length === 0) {
+        servicesList.innerHTML =
+          "<p>No plumbing services selected. Go back and select a service.</p>";
+        totalPrice.textContent = money(0);
+        return;
+      }
+
+      servicesList.innerHTML = items.map(item => `
+        <div class="service-row">
+          <div>
+            <div class="service-name">${escapeHTML(item.service || item.name || "Plumbing service")}</div>
+            <div class="service-category">${escapeHTML(item.category || "Plumbing")}</div>
+          </div>
+          <div class="service-price">${money(Number(item.startingPrice || item.price || 0))}</div>
+        </div>
+      `).join("");
+
+      const total = items.reduce(
+        (sum, item) => sum + Number(item.startingPrice || item.price || 0),
+        0
+      );
+
+      bookingData.startingPrice = total;
+      totalPrice.textContent = money(total);
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function setMinimumDate() {
+      const dateInput = document.getElementById("bookingDate");
+      const today = new Date();
+      const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+      ).toISOString().split("T")[0];
+
+      dateInput.min = localDate;
+      dateInput.value = localDate;
+    }
+
+    bookingForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (!bookingData || !bookingData.services ||
+          bookingData.services.length === 0) {
+        showMessage(
+          formMessage,
+          "Please go back and select at least one plumbing service.",
+          "error"
+        );
+        return;
+      }
+
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!/^[0-9]{10}$/.test(phone)) {
+        showMessage(
+          formMessage,
+          "Please enter a valid 10-digit mobile number.",
+          "error"
+        );
+        return;
+      }
+
+      const date = document.getElementById("bookingDate").value;
+
+      if (!date) {
+        showMessage(formMessage, "Please select a preferred date.", "error");
+        return;
+      }
+
+      const formData = {
+        customerName: document.getElementById("customerName").value.trim(),
+        phone,
+        address: document.getElementById("address").value.trim(),
+        bookingDate: date,
+        bookingTime: document.getElementById("bookingTime").value,
+        problem: document.getElementById("problem").value.trim()
+      };
+
+      if (
+        !formData.customerName ||
+        !formData.address ||
+        !formData.bookingTime
+      ) {
+        showMessage(
+          formMessage,
+          "Please fill in all required fields.",
+          "error"
+        );
+        return;
+      }
+
+      try {
+        sessionStorage.setItem(
+          "nearnestPlumbingCustomer",
+          JSON.stringify(formData)
+        );
+      } catch (error) {
+        showMessage(
+          formMessage,
+          "Could not save your details in this browser.",
+          "error"
+        );
+        return;
+      }
+
+      showMessage(
+        formMessage,
+        "Details saved for this demo. Choose a sample provider below.",
+        "success"
+      );
+
+      renderProviders();
+      document.getElementById("providersList").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+
+    function renderProviders() {
+      const providers = [
+        {
+          id: "plumber-1",
+          name: "NearNest Plumbing Partner 1",
+          description: "Sample plumbing service provider",
+          availability: "Availability not verified"
+        },
+        {
+          id: "plumber-2",
+          name: "NearNest Plumbing Partner 2",
+          description: "Sample home repair provider",
+          availability: "Availability not verified"
+        },
+        {
+          id: "plumber-3",
+          name: "NearNest Plumbing Partner 3",
+          description: "Sample plumbing assistance",
+          availability: "Availability not verified"
+        }
+      ];
+
+      providersList.innerHTML = providers.map(provider => `
+        <article class="provider ${chosenProvider === provider.id ? "selected" : ""}">
+          <h3>${escapeHTML(provider.name)}</h3>
+          <p>${escapeHTML(provider.description)}</p>
+          <p>${escapeHTML(provider.availability)}</p>
+          <button class="btn" type="button"
+            data-provider-id="${provider.id}">
+            ${chosenProvider === provider.id ? "Selected ✓" : "Select provider"}
+          </button>
+        </article>
+      `).join("");
+
+      providersList.querySelectorAll("[data-provider-id]").forEach(button => {
+        button.addEventListener("click", () => {
+          chosenProvider = button.dataset.providerId;
+          renderProviders();
+
+          const provider = providers.find(
+            item => item.id === chosenProvider
+          );
+
+          showMessage(
+            confirmation,
+            "Demo selection complete: " + provider.name +
+            ". This is only a prototype; no real appointment has been booked.",
+            "success"
+          );
+        });
+      });
+    }
+
+    loadBooking();
+    setMinimumDate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Housekeeping | NearNest</title>
+  <link rel="stylesheet" href="housekeeping.css">
+  <link rel="stylesheet" href="common-nav.css">
+</head>
+<body>
+
+  <header class="top">
+    <a class="brand" href="index.html">
+      <b>N</b> Near<span>Nest</span>
+    </a>
+    <span class="topnote">Trusted help for a cleaner home</span>
+    <a href="index.html">← Back to Home</a>
+  </header>
+
+  <main>
+    <div class="eyebrow">HOME CARE SERVICES</div>
+
+    <div class="heading">
+      <div>
+        <h1>Housekeeping</h1>
+        <p>Thoughtful cleaning services for a fresher home.</p>
+      </div>
+      <span class="pill">✓ Simple booking, right at home</span>
+    </div>
+
+    <div class="layout">
+
+      <aside class="panel categories">
+        <h3>Explore services</h3>
+        <p class="muted">Choose what you need</p>
+
+        <nav id="categoryList"></nav>
+
+        <div class="promise">
+          <b>A cleaner home, less hassle</b>
+          <p>Choose a service and review details before booking.</p>
+        </div>
+      </aside>
+
+      <section class="middle">
+
+        <div class="banner">
+          <div id="bannerTrack" class="track"></div>
+
+          <button id="prevBanner" class="arrow prev"
+            aria-label="Previous banner">‹</button>
+
+          <button id="nextBanner" class="arrow next"
+            aria-label="Next banner">›</button>
+
+          <div class="bannerfoot">
+            <div id="bannerDots" class="dots"></div>
+            <small id="slideCount">01 / 07</small>
+          </div>
+        </div>
+
+        <div class="sectionhead" id="services">
+          <div>
+            <small>MADE FOR YOUR HOME</small>
+            <h2 id="offersTitle">Popular housekeeping services</h2>
+            <p id="offersDescription">
+              Select a service to see its booking details.
+            </p>
+          </div>
+
+          <span id="offerCount" class="pill">8 services</span>
+        </div>
+
+        <div id="offersGrid" class="services"></div>
+
+        <p class="disclaimer">
+          Sample listings and prices only. Provider details have not been verified.
+        </p>
+      </section>
+
+      <aside class="panel booking">
+        <div class="homeicon">⌂</div>
+        <small>NEARNEST HOME CARE</small>
+        <h2>Make room for comfort.</h2>
+
+        <p class="muted">
+          Choose a cleaning service and review your selection before continuing.
+        </p>
+
+        <hr>
+
+        <div class="carthead">
+          <b>Your selection</b>
+          <span id="cartBadge">0</span>
+        </div>
+
+        <div id="cartItem" class="empty">
+          No service selected yet.
+        </div>
+
+        <div class="total">
+          <span>Estimated total</span>
+          <b id="cartPrice">₹0</b>
+        </div>
+
+        <button id="viewCart" class="continue" disabled>
+          Continue to booking <span>→</span>
+        </button>
+
+        <p class="tiny">No payment is collected on this demo page.</p>
+      </aside>
+
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="housekeeping.js"></script>
+    <!-- COMMON BOTTOM NAVIGATION -->
+  <nav id="nearnestCommonNav" aria-label="Bottom Navigation">
+    <a href="cart.html" class="nav-btn" data-nav="cart">
+      🛒
+      <span>Add to Cart</span>
+      <small id="commonCartCount">0</small>
+    </a>
+
+    <a href="account.html" class="nav-btn" data-nav="account">
+      👤
+      <span>My Account</span>
+    </a>
+
+    <a href="categories.html" class="nav-btn" data-nav="categories">
+      ☰
+      <span>Categories</span>
+    </a>
+  </nav>
+
+  <!-- COMMON NAVIGATION SCRIPT -->
+  <script src="common-nav.js"></script>
+</body>
+</html>

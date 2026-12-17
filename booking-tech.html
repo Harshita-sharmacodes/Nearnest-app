@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Tech Repair Service | NearNest</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #faf7f1;
+      color: #233b30;
+    }
+
+    header {
+      padding: 20px 6%;
+      background: #fffdf9;
+      border-bottom: 1px solid #e8dfd2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      font-weight: bold;
+      color: #244b39;
+      text-decoration: none;
+    }
+
+    header a.back-link {
+      color: #244b39;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 36px;
+      margin: 0 0 14px;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .muted {
+      color: #6e786f;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .panel {
+      background: white;
+      padding: 26px;
+      border: 1px solid #e8dfd2;
+      border-radius: 16px;
+      margin-bottom: 22px;
+    }
+
+    .service-row {
+      padding: 14px 0;
+      border-bottom: 1px solid #eee8df;
+    }
+
+    .service-row:last-child {
+      border-bottom: 0;
+    }
+
+    .service-row strong {
+      font-size: 16px;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #244b39;
+    }
+
+    .total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid #eee8df;
+      padding-top: 15px;
+      margin-top: 15px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 16px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d9d6ce;
+      border-radius: 8px;
+      font: inherit;
+      background: white;
+      color: #233b30;
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 14px 20px;
+      background: #16834a;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #116b3b;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .full-button {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    #vendorsSection {
+      display: none;
+    }
+
+    .vendor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee8df;
+      cursor: pointer;
+    }
+
+    .vendor input {
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .vendor-info {
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #edf3e8;
+      font-size: 12px;
+    }
+
+    #message,
+    #bookingSummary {
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 15px 4%;
+      }
+
+      .logo {
+        font-size: 23px;
+      }
+
+      header a.back-link {
+        font-size: 13px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="index.html">NearNest</a>
+    <a class="back-link" href="tech-repair.html">
+      ← Back to Tech Repair
+    </a>
+  </header>
+
+  <main>
+    <h1>Book your tech repair service</h1>
+
+    <p class="muted">
+      Please fill in your details. Sample service providers will be shown
+      after you submit your details. The final price may vary after inspection.
+    </p>
+
+    <section class="panel">
+      <h2>Your tech repair cart</h2>
+      <div id="cartList"></div>
+
+      <div class="total-row">
+        <strong>Estimated starting total</strong>
+        <strong id="cartTotal" class="price">₹0</strong>
+      </div>
+
+      <p class="muted">
+        These are estimated starting prices, not a final quotation.
+      </p>
+    </section>
+
+    <form id="bookingForm" class="panel">
+      <h2>Your details</h2>
+
+      <div class="form-grid">
+        <div>
+          <label for="customerName">Full name *</label>
+          <input id="customerName" name="customerName"
+            required maxlength="80" autocomplete="name">
+        </div>
+
+        <div>
+          <label for="mobile">Mobile number *</label>
+          <input id="mobile" name="mobile" type="tel"
+            required pattern="[6-9][0-9]{9]"
+            maxlength="10" inputmode="numeric"
+            placeholder="10-digit mobile number"
+            autocomplete="tel">
+        </div>
+
+        <div>
+          <label for="area">Area / locality *</label>
+          <input id="area" name="area" required
+            maxlength="100" placeholder="e.g. Shastri Nagar">
+        </div>
+
+        <div>
+          <label for="city">City *</label>
+          <input id="city" name="city" required
+            maxlength="80" placeholder="Your city">
+        </div>
+      </div>
+
+      <label for="address">Full address *</label>
+      <textarea id="address" name="address" required
+        maxlength="400"
+        placeholder="House number, street, landmark"></textarea>
+
+      <div class="form-grid">
+        <div>
+          <label for="date">Preferred date *</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+
+        <div>
+          <label for="time">Preferred time *</label>
+          <select id="time" name="time" required>
+            <option value="">Choose a time</option>
+            <option>09:00 AM - 11:00 AM</option>
+            <option>11:00 AM - 01:00 PM</option>
+            <option>01:00 PM - 03:00 PM</option>
+            <option>03:00 PM - 05:00 PM</option>
+            <option>05:00 PM - 07:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="problem">Tech repair problem details (optional)</label>
+      <textarea id="problem" name="problem" maxlength="500"
+        placeholder="Device model, problem details, or other information"></textarea>
+
+      <button class="full-button" type="submit">
+        Find matching providers
+      </button>
+
+      <p id="message" role="status" class="muted"></p>
+    </form>
+
+    <section id="vendorsSection" class="panel">
+      <h2>Providers for your area</h2>
+
+      <p class="muted">
+        Sample listings only. These providers are not verified,
+        and their availability has not been confirmed.
+      </p>
+
+      <div id="vendorsList"></div>
+
+      <button id="confirmBooking" class="full-button" type="button">
+        Continue with selected provider
+      </button>
+
+      <p id="bookingSummary" class="muted" role="status"></p>
+    </section>
+  </main>
+
+  <script>
+    const cartList = document.getElementById("cartList");
+    const cartTotal = document.getElementById("cartTotal");
+    const bookingForm = document.getElementById("bookingForm");
+    const vendorsSection = document.getElementById("vendorsSection");
+    const vendorsList = document.getElementById("vendorsList");
+    const message = document.getElementById("message");
+    const submitButton = bookingForm.querySelector('button[type="submit"]');
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function money(amount) {
+      return "₹" + Number(amount || 0).toLocaleString("en-IN");
+    }
+
+    // Read the booking saved by tech-repair.js.
+    let techBooking = null;
+
+    try {
+      techBooking = JSON.parse(
+        sessionStorage.getItem("nearnestTechRepairBooking") || "null"
+      );
+    } catch (error) {
+      console.error("Could not read tech repair booking:", error);
+    }
+
+    // tech-repair.js saves each item with name, category and price.
+    const cart = Array.isArray(techBooking?.services)
+      ? techBooking.services.map(item => ({
+          name: item.name || item.service || "Tech Repair Service",
+          category: item.category || "Tech Repair",
+          price: Number(item.price ?? item.startingPrice) || 0,
+          quantity: 1
+        }))
+      : [];
+
+    const total = cart.reduce(
+      (sum, item) => sum + item.price * item.quantity,
+      0
+    );
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartList.textContent = "Your tech repair cart is empty.";
+        cartTotal.textContent = money(0);
+        submitButton.disabled = true;
+
+        message.textContent =
+          "Please return to Tech Repair and add a service first.";
+        return;
+      }
+
+      cartList.innerHTML = cart.map(item => `
+        <div class="service-row">
+          <strong>${escapeHTML(item.name)}</strong>
+          <div class="muted">${escapeHTML(item.category)}</div>
+          <div class="price">${money(item.price)}</div>
+        </div>
+      `).join("");
+
+      cartTotal.textContent = money(total);
+      submitButton.disabled = false;
+    }
+
+    renderCart();
+
+    // Prevent selecting a past date.
+    const dateInput = document.getElementById("date");
+    const today = new Date();
+
+    dateInput.min = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    let customerDetails = null;
+
+    bookingForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (cart.length === 0) {
+        message.textContent =
+          "Your cart is empty. Please add a tech repair service first.";
+        return;
+      }
+
+      customerDetails = Object.fromEntries(
+        new FormData(bookingForm).entries()
+      );
+
+      // Sample listings only; connect a real provider database before launch.
+      const sampleProviders = [
+        {
+          id: "tech-sample-1",
+          name: "NearNest Tech Repair Partner 1",
+          area: customerDetails.area,
+          note: "Sample listing — not verified"
+        },
+        {
+          id: "tech-sample-2",
+          name: "NearNest Tech Repair Partner 2",
+          area: customerDetails.area,
+          note: "Sample listing — not verified"
+        }
+      ];
+
+      vendorsList.innerHTML = sampleProviders.map(provider => `
+        <label class="vendor">
+          <input type="radio" name="provider"
+            value="${provider.id}" required>
+
+          <span class="vendor-info">
+            <strong>${escapeHTML(provider.name)}</strong><br>
+            <span class="muted">
+              Area: ${escapeHTML(provider.area)}
+            </span><br>
+            <span class="tag">${escapeHTML(provider.note)}</span>
+          </span>
+        </label>
+      `).join("");
+
+      vendorsSection.style.display = "block";
+      message.textContent =
+        "Details entered. Sample providers are shown below.";
+
+      vendorsSection.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("confirmBooking")
+      .addEventListener("click", () => {
+        const chosen = document.querySelector(
+          'input[name="provider"]:checked'
+        );
+
+        const summary = document.getElementById("bookingSummary");
+
+        if (!chosen) {
+          summary.textContent = "Please select a provider first.";
+          return;
+        }
+
+        const providerName =
+          chosen.parentElement.querySelector("strong").textContent;
+
+        // Prepare a booking summary for the demo.
+        const confirmedBooking = {
+          bookingId: "TECH-" + Date.now(),
+          serviceType: "Tech Repair",
+          services: cart,
+          total: total,
+          customer: customerDetails,
+          providerId: chosen.value,
+          providerName: providerName,
+          status: "Pending",
+          createdAt: new Date().toISOString()
+        };
+
+        sessionStorage.setItem(
+          "nearnestTechRepairConfirmedBooking",
+          JSON.stringify(confirmedBooking)
+        );
+
+        summary.textContent =
+          "Selection saved for " + providerName +
+          ". Services: " + cart.map(item => item.name).join(", ") +
+          ". Estimated starting total: " + money(total) +
+          ". This is a demo selection, not a confirmed service booking.";
+      });
+  </script>
+</body>
+</html>

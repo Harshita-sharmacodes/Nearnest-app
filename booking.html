@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm Booking | NearNest</title>
+  <link rel="stylesheet" href="common-nav.css">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F5EFE5;
+      color: #1f3329;
+      padding-bottom: 92px;
+    }
+
+    .checkout-wrap {
+      max-width: 680px;
+      margin: 18px auto 30px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e6ddd0;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(64, 87, 71, 0.05);
+    }
+
+    .top-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      margin: 0 0 4px;
+      color: #405747;
+    }
+
+    .sub-note {
+      font-size: 13.5px;
+      color: #5b6960;
+      margin: 0;
+    }
+
+    .edit-link-btn {
+      background: #FAF7F1;
+      border: 1px solid #d5cbb9;
+      color: #405747;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #405747;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 10px 0 5px;
+      color: #2c3e32;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d9d2c5;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #405747;
+      box-shadow: 0 0 0 3px rgba(64, 87, 71, 0.12);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .cat-provider-group {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed #e2d8c7;
+    }
+
+    .cat-provider-group:first-child {
+      margin-top: 6px;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .cat-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .cat-group-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #405747;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat-group-items {
+      font-size: 12px;
+      color: #637268;
+      margin-bottom: 8px;
+    }
+
+    .provider-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .provider-option {
+      border: 1.5px solid #e2d8c7;
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #fffdf9;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .provider-option.selected {
+      border-color: #405747;
+      background: #f2f6f0;
+      box-shadow: 0 4px 12px rgba(64, 87, 71, 0.09);
+    }
+
+    .provider-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .provider-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #405747;
+      color: #F5EFE5;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .provider-meta strong {
+      display: block;
+      font-size: 14px;
+      color: #1f3329;
+    }
+
+    .provider-meta small {
+      display: block;
+      font-size: 12px;
+      color: #5b6960;
+      margin-top: 2px;
+    }
+
+    .verified-pill {
+      background: #eaf5eb;
+      color: #1b6935;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .guarantee-box {
+      margin-top: 14px;
+      background: #F6DFD2;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #5c3320;
+      line-height: 1.4;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #ebe3d6;
+      font-size: 14px;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #405747;
+    }
+
+    .cod-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F6DFD2;
+      color: #6b3b24;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: #405747;
+      color: #F5EFE5;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .confirm-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .receipt-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .receipt-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #DDE2D2;
+      color: #405747;
+      font-size: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .receipt-pro-list {
+      text-align: left;
+      background: #FAF7F1;
+      border: 1px solid #e6ddd0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="full-page-header">
+    <a href="index.html" class="full-page-brand">Near<span class="brand-nest">Nest</span></a>
+    <a href="cart.html" class="full-page-back">← Back to Cart</a>
+  </header>
+
+  <main class="checkout-wrap">
+    <div id="checkoutContainer">
+      <div class="card">
+        <div class="top-head-row">
+          <div>
+            <h1>Schedule Your Service</h1>
+            <p class="sub-note">Select your preferred date, time &amp; verified pros in Agra.</p>
+          </div>
+          <button type="button" id="toggleEditDetailsBtn" class="edit-link-btn" style="display:none;">
+            Edit Address
+          </button>
+        </div>
+
+        <form id="bookingForm">
+          <!-- Automatically hidden when user profile/address exists -->
+          <div id="customerFieldsBox" style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed #e2d8c7;">
+            <div class="grid-2">
+              <div>
+                <label for="custName">Full Name *</label>
+                <input type="text" id="custName" placeholder="Enter your full name" required>
+              </div>
+              <div>
+                <label for="custMobile">Mobile Number *</label>
+                <input type="tel" id="custMobile" placeholder="10-digit mobile number" maxlength="10" pattern="[6-9][0-9]{9}" required>
+              </div>
+            </div>
+
+            <label for="custAddress">Complete Address in Agra *</label>
+            <textarea id="custAddress" rows="2" placeholder="House/Flat No., Colony, Area (e.g., Kamla Nagar, Dayalbagh, Tajganj)" required></textarea>
+
+            <div class="grid-2">
+              <div>
+                <label for="custPincode">PIN Code *</label>
+                <input type="text" id="custPincode" placeholder="e.g., 282005" maxlength="6" pattern="[0-9]{6}" required>
+              </div>
+              <div>
+                <label for="custLandmark">Landmark (Optional)</label>
+                <input type="text" id="custLandmark" placeholder="Near park, temple, or chowk">
+              </div>
+            </div>
+          </div>
+
+          <!-- 1. Preferred Date & Time First -->
+          <div class="grid-2">
+            <div>
+              <label for="bookDate">Preferred Date *</label>
+              <input type="date" id="bookDate" required>
+            </div>
+            <div>
+              <label for="bookTime">Preferred Time Slot *</label>
+              <select id="bookTime" required>
+                <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</option>
+                <option value="11:00 AM - 01:00 PM" selected>11:00 AM - 01:00 PM</option>
+                <option value="01:00 PM - 03:00 PM">01:00 PM - 03:00 PM</option>
+                <option value="03:00 PM - 05:00 PM">03:00 PM - 05:00 PM</option>
+                <option value="05:00 PM - 07:00 PM">05:00 PM - 07:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 2. Category-Wise Verified Providers -->
+          <div style="margin-top: 18px;">
+            <div class="section-title">
+              <span>Select Verified Pro(s) in Agra</span>
+              <span style="font-size:12px;color:#5b6960;font-weight:600;" id="slotAvailabilityTag">Checking slot...</span>
+            </div>
+            <div id="categoryProvidersContainer"></div>
+            <div class="guarantee-box">
+              <strong>✓ 100% Slot Guarantee:</strong> Each service category gets its own dedicated specialist. Instant confirmation with zero waiting.
+            </div>
+          </div>
+
+          <div class="cod-badge">
+            💵 Payment Mode: Cash on Delivery (Pay after service completion)
+          </div>
+
+          <button type="submit" id="confirmOrderBtn" class="confirm-btn">
+            Confirm Booking (COD)
+          </button>
+
+          <p id="bookingStatus" class="status-msg"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Selected Services</div>
+        <div id="orderSummaryList"></div>
+        <div class="summary-total">
+          <span>Total Payable (COD)</span>
+          <span id="orderTotalAmount">₹0</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav id="nearnestCommonNav" aria-label="Bottom Navigation"></nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabaseclient.js"></script>
+  <script src="common-nav.js"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const selectedByCategory = {};
+
+      function getSb() {
+        return window.supabaseClient || window._supabase || window.supabase;
+      }
+
+      function normalizeCategory(item) {
+        const raw = `${item.category || ""} ${item.source || ""} ${item.name || ""}`.toLowerCase();
+        if (raw.includes("electr")) return { key: "electrical", label: "Electrical", icon: "⚡", matchTerms: ["electr"] };
+        if (raw.includes("plumb")) return { key: "plumbing", label: "Plumbing", icon: "🔧", matchTerms: ["plumb"] };
+        if (raw.includes("tech") || raw.includes("repair") || raw.includes("laptop") || raw.includes("pc")) {
+          return { key: "tech", label: "Tech Repair", icon: "💻", matchTerms: ["tech", "repair", "laptop", "pc", "mobile", "wi-fi", "printer"] };
+        }
+        if (raw.includes("beauty") || raw.includes("salon") || raw.includes("spa") || raw.includes("facial") || raw.includes("wax") || raw.includes("makeup")) {
+          return { key: "beauty", label: "Beauty & Salon", icon: "✨", matchTerms: ["beauty", "salon", "spa", "facial", "makeup", "grooming"] };
+        }
+        if (raw.includes("house") || raw.includes("clean") || raw.includes("sofa")) {
+          return { key: "housekeeping", label: "Housekeeping", icon: "🧹", matchTerms: ["house", "clean", "maid", "sofa"] };
+        }
+        if (raw.includes("tutor") || raw.includes("educ")) {
+          return { key: "tutoring", label: "Tutoring", icon: "📚", matchTerms: ["tutor", "educ", "teach", "coach"] };
+        }
+        const fallbackLabel = item.category || "Home Service";
+        return {
+          key: fallbackLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+          label: fallbackLabel,
+          icon: "🛠️",
+          matchTerms: [fallbackLabel.toLowerCase()]
+        };
+      }
+
+      function groupCartByCategory(cart) {
+        const groups = {};
+        cart.forEach((item) => {
+          const cat = normalizeCategory(item);
+          if (!groups[cat.key]) {
+            groups[cat.key] = { ...cat, items: [] };
+          }
+          groups[cat.key].items.push(item);
+        });
+        return Object.values(groups);
+      }
+
+      function renderSummary() {
+        const cart = window.NearNestCart ? window.NearNestCart.getItems() : [];
+        const listEl = document.getElementById("orderSummaryList");
+        const totalEl = document.getElementById("orderTotalAmount");
+
+        if (!cart || cart.length === 0) {
+          document.getElementById("checkoutContainer").innerHTML = `
+            <div class="card receipt-card">
+              <h2>Your cart is empty</h2>
+              <p class="sub-note">Please add a service before booking.</p>
+              <a href="categories.html" class="confirm-btn" style="display:inline-block;text-decoration:none;">Browse Services</a>
+            </div>
+          `;
+          return false;
+        }
+
+        listEl.innerHTML = cart.map((item) => {
+          const qty = Number(item.quantity ?? item.qty) || 1;
+          return `
+            <div class="summary-row">
+              <span>${item.name} × ${qty}</span>
+              <strong>₹${((Number(item.price) || 0) * qty).toLocaleString("en-IN")}</strong>
+            </div>
+          `;
+        }).join("");
+
+        totalEl.textContent = "₹" + window.NearNestCart.getTotal().toLocaleString("en-IN");
+        return true;
+      }
+
+      async function loadCategoryProviders() {
+        const sb = getSb();
+        const container = document.getElementById("categoryProvidersContainer");
+        const tag = document.getElementById("slotAvailabilityTag");
+        const selectedDate = document.getElementById("bookDate").value;
+        const selectedTime = document.getElementById("bookTime").value;
+        const cart = window.NearNestCart ? window.NearNestCart.getItems() : [];
+        const groups = groupCartByCategory(cart);
+
+        if (!sb || typeof sb.from !== "function") return;
+
+        container.innerHTML = `<p style="font-size:13px;color:#5b6960;margin:4px 0;">Finding available specialists for your slot...</p>`;
+
+        const { data: providers } = await sb
+          .from("providers")
+          .select("*")
+          .eq("is_active", true);
+
+        let busyIds = new Set();
+        if (selectedDate && selectedTime) {
+          const { data: slotBookings } = await sb
+            .from("bookings")
+            .select("provider_id")
+            .eq("booking_date", selectedDate)
+            .eq("booking_time", selectedTime)
+            .in("status", ["pending", "confirmed", "accepted", "in_progress"]);
+
+          if (Array.isArray(slotBookings)) {
+            slotBookings.forEach((b) => {
+              if (b.provider_id) busyIds.add(b.provider_id);
+            });
+          }
+        }
+
+        const allFree = (providers || []).filter((p) => !busyIds.has(p.id));
+        tag.textContent = `${groups.length} ${groups.length === 1 ? "Category" : "Categories"}`;
+
+        container.innerHTML = groups.map((group) => {
+          const matchingPros = allFree.filter((p) => {
+            const desc = `${p.category || ""} ${p.description || ""} ${p.business_name || ""}`.toLowerCase();
+            return group.matchTerms.some((term) => desc.includes(term));
+          });
+
+          const itemNames = group.items.map((i) => `${i.name} (×${i.quantity ?? i.qty ?? 1})`).join(", ");
+
+          if (matchingPros.length === 0) {
+            selectedByCategory[group.key] = {
+              id: null,
+              name: `NearNest Verified ${group.label} Pro`,
+              label: group.label
+            };
+            return `
+              <div class="cat-provider-group">
+                <div class="cat-group-header">
+                  <span class="cat-group-title">${group.icon} ${group.label} Specialist</span>
+                </div>
+                <div class="cat-group-items">For: ${itemNames}</div>
+                <div class="provider-list">
+                  <div class="provider-option selected">
+                    <div class="provider-left">
+                      <div class="provider-avatar">⚡</div>
+                      <div class="provider-meta">
+                        <strong>Fastest Verified ${group.label} Pro</strong>
+                        <small>Agra • Instant Slot Confirmation</small>
+                      </div>
+                    </div>
+                    <span class="verified-pill">✓ Guaranteed</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          if (!selectedByCategory[group.key] || !matchingPros.some((p) => p.id === selectedByCategory[group.key].id)) {
+            selectedByCategory[group.key] = {
+              id: matchingPros[0].id,
+              name: matchingPros[0].business_name || matchingPros[0].owner_name,
+              label: group.label
+            };
+          }
+
+          const cardsHtml = matchingPros.map((p) => {
+            const isSelected = selectedByCategory[group.key].id === p.id;
+            const title = p.business_name || p.owner_name || "NearNest Partner";
+            const initial = title.charAt(0).toUpperCase();
+            return `
+              <div class="provider-option ${isSelected ? "selected" : ""}"
+                   data-cat="${group.key}"
+                   data-catlabel="${group.label}"
+                   data-pid="${p.id}"
+                   data-pname="${title.replace(/"/g, '&quot;')}">
+                <div class="provider-left">
+                  <div class="provider-avatar">${initial}</div>
+                  <div class="provider-meta">
+                    <strong>${title}</strong>
+                    <small>By ${p.owner_name || "Specialist"} • ${p.description || group.label} • ${p.city || "Agra"}</small>
+                  </div>
+                </div>
+                <span class="verified-pill">${p.is_verified ? "✓ Verified" : "✓ Active"}</span>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="cat-provider-group">
+              <div class="cat-group-header">
+                <span class="cat-group-title">${group.icon} ${group.label} Specialist</span>
+                <span style="font-size:11.5px;color:#1b6935;font-weight:700;">${matchingPros.length} Free</span>
+              </div>
+              <div class="cat-group-items">For: ${itemNames}</div>
+              <div class="provider-list">${cardsHtml}</div>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".provider-option[data-pid]").forEach((card) => {
+          card.addEventListener("click", () => {
+            const catKey = card.dataset.cat;
+            container.querySelectorAll(`.provider-option[data-cat="${catKey}"]`).forEach((c) => c.classList.remove("selected"));
+            card.classList.add("selected");
+            selectedByCategory[catKey] = {
+              id: card.dataset.pid,
+              name: card.dataset.pname,
+              label: card.dataset.catlabel
+            };
+          });
+        });
+      }
+
+      async function prefillSavedAccount() {
+        let fullName = "";
+        let mobile = "";
+        let fullAddress = "";
+        let pincode = "282001";
+        let landmark = "";
+
+        // 1. Scan all localStorage keys for saved user details
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key) continue;
+          try {
+            const val = JSON.parse(localStorage.getItem(key) || "null");
+            if (!val) continue;
+
+            if (Array.isArray(val) && val.length > 0) {
+              const item = val.find((x) => x && (x.isDefault || x.is_default)) || val[0];
+              if (item && (item.fullAddress || item.full_address || item.address)) {
+                fullAddress = fullAddress || item.fullAddress || item.full_address || item.address || "";
+                pincode = item.pincode || pincode;
+                landmark = landmark || item.area || item.landmark || "";
+                fullName = fullName || item.fullName || item.full_name || item.name || "";
+                mobile = mobile || item.mobile || item.phone || item.phone_number || "";
+              }
+            } else if (typeof val === "object") {
+              fullName = fullName || val.fullName || val.full_name || val.name || val.customer_name || "";
+              mobile = mobile || val.mobile || val.phone || val.phone_number || val.customer_phone || "";
+              fullAddress = fullAddress || val.fullAddress || val.full_address || val.address || val.service_address || "";
+              pincode = val.pincode || pincode;
+              landmark = landmark || val.landmark || val.area || "";
+            }
+          } catch {}
+        }
+
+        // 2. Check Supabase Auth user_metadata, profiles, addresses & latest booking
+        const sb = getSb();
+        if ((!fullName || !mobile || !fullAddress) && sb && typeof sb.from === "function") {
+          try {
+            const { data: authData } = await sb.auth.getUser();
+            const user = authData?.user;
+            if (user) {
+              const meta = user.user_metadata || {};
+              fullName = fullName || meta.full_name || meta.fullName || meta.name || "";
+              mobile = mobile || user.phone || meta.phone || meta.mobile || "";
+
+              const { data: prof } = await sb.from("profiles").select("*").eq("id", user.id).maybeSingle();
+              if (prof) {
+                fullName = fullName || prof.full_name || prof.name || "";
+                mobile = mobile || prof.phone || prof.mobile || prof.phone_number || "";
+              }
+
+              const { data: addr } = await sb
+                .from("addresses")
+                .select("*")
+                .eq("user_id", user.id)
+                .order("is_default", { ascending: false })
+                .limit(1)
+                .maybeSingle();
+              if (addr) {
+                fullAddress = fullAddress || addr.full_address || addr.address || "";
+                pincode = addr.pincode || pincode;
+                landmark = landmark || addr.landmark || addr.area || "";
+              }
+            }
+
+            if (!fullName || !mobile || !fullAddress) {
+              const { data: lastBook } = await sb
+                .from("bookings")
+                .select("customer_name, customer_phone, service_address")
+                .order("created_at", { ascending: false })
+                .limit(1)
+                .maybeSingle();
+
+              if (lastBook) {
+                fullName = fullName || lastBook.customer_name || "";
+                mobile = mobile || lastBook.customer_phone || "";
+                fullAddress = fullAddress || lastBook.service_address || "";
+              }
+            }
+          } catch {}
+        }
+
+        if (fullName) document.getElementById("custName").value = fullName;
+        if (mobile) document.getElementById("custMobile").value = mobile;
+        if (fullAddress) {
+          document.getElementById("custAddress").value = fullAddress;
+          document.getElementById("custPincode").value = pincode;
+          document.getElementById("custLandmark").value = landmark;
+        }
+
+        // Hide full form automatically if saved account/address exists
+        const hasSavedAccount = Boolean((fullName && mobile) || (fullAddress && (fullName || mobile)));
+        if (hasSavedAccount) {
+          if (window.NearNestAccount) {
+            if (fullName || mobile) window.NearNestAccount.saveProfile({ fullName, mobile, city: "Agra" });
+            if (fullAddress) window.NearNestAccount.saveAddress({ label: "Home", fullAddress, area: landmark, pincode });
+          }
+
+          const fieldsBox = document.getElementById("customerFieldsBox");
+          const toggleBtn = document.getElementById("toggleEditDetailsBtn");
+          fieldsBox.style.display = "none";
+          toggleBtn.style.display = "inline-block";
+
+          toggleBtn.onclick = () => {
+            const isHidden = fieldsBox.style.display === "none";
+            fieldsBox.style.display = isHidden ? "block" : "none";
+            toggleBtn.textContent = isHidden ? "Hide Address" : "Edit Address";
+          };
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (!renderSummary()) return;
+
+        const dateInput = document.getElementById("bookDate");
+        const timeInput = document.getElementById("bookTime");
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const minDate = tomorrow.toISOString().split("T")[0];
+        dateInput.min = new Date().toISOString().split("T")[0];
+        dateInput.value = minDate;
+
+        await prefillSavedAccount();
+        loadCategoryProviders();
+
+        dateInput.addEventListener("change", loadCategoryProviders);
+        timeInput.addEventListener("change", loadCategoryProviders);
+
+        const form = document.getElementById("bookingForm");
+        const btn = document.getElementById("confirmOrderBtn");
+        const statusEl = document.getElementById("bookingStatus");
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          statusEl.textContent = "";
+
+          const fullName = document.getElementById("custName").value.trim();
+          const mobile = document.getElementById("custMobile").value.trim();
+          const fullAddress = document.getElementById("custAddress").value.trim();
+          const pincode = document.getElementById("custPincode").value.trim() || "282001";
+          const landmark = document.getElementById("custLandmark").value.trim();
+          const bookingDate = dateInput.value;
+          const bookingTime = timeInput.value;
+
+          if (!fullName || !mobile || !fullAddress) {
+            document.getElementById("customerFieldsBox").style.display = "block";
+            statusEl.style.color = "#b02a2a";
+            statusEl.textContent = "Please complete your name, mobile number, and address.";
+            return;
+          }
+
+          const sb = getSb();
+          const cart = window.NearNestCart.getItems();
+          const groups = groupCartByCategory(cart);
+
+          btn.disabled = true;
+          btn.textContent = "Confirming Your Slot...";
+
+          const confirmedReceipts = [];
+          let grandTotal = 0;
+
+          for (const group of groups) {
+            const chosen = selectedByCategory[group.key] || { id: null, name: `NearNest Verified ${group.label} Pro` };
+            const itemsPayload = group.items.map((item) => ({
+              service_id: item.service_id || "",
+              provider_id: chosen.id || "",
+              name: item.name,
+              price: Number(item.price) || 0,
+              quantity: Number(item.quantity ?? item.qty) || 1
+            }));
+
+            const { data, error } = await sb.rpc("create_booking_with_items", {
+              p_customer_name: fullName,
+              p_customer_phone: mobile,
+              p_full_address: fullAddress,
+              p_city: "Agra",
+              p_state: "Uttar Pradesh",
+              p_pincode: pincode,
+              p_landmark: landmark,
+              p_booking_date: bookingDate,
+              p_booking_time: bookingTime,
+              p_notes: `Category: ${group.label} | Pro: ${chosen.name} | Payment Mode: Cash on Delivery`,
+              p_items: itemsPayload,
+              p_provider_id: chosen.id || null
+            });
+
+            if (error) {
+              btn.disabled = false;
+              btn.textContent = "Confirm Booking (COD)";
+              statusEl.style.color = "#b02a2a";
+              statusEl.textContent = error.message || "Booking failed.";
+              return;
+            }
+
+            const bNum = (data && data.booking_number) || ("NN-" + Date.now());
+            const bAmt = Number((data && data.total_amount) || group.items.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.quantity ?? i.qty) || 1), 0));
+            grandTotal += bAmt;
+
+            confirmedReceipts.push({
+              booking_number: bNum,
+              category: group.label,
+              icon: group.icon,
+              provider_name: chosen.name,
+              amount: bAmt
+            });
+
+            if (window.NearNestAccount) {
+              const hist = window.NearNestAccount.getBookingHistory();
+              hist.unshift({
+                booking_id: data?.booking_id || bNum,
+                booking_number: bNum,
+                booking_date: bookingDate,
+                booking_time: bookingTime,
+                total_amount: bAmt,
+                status: chosen.id ? "confirmed" : "pending",
+                provider_name: chosen.name,
+                items: group.items,
+                created_at: new Date().toISOString()
+              });
+              localStorage.setItem("nearnestBookingHistory", JSON.stringify(hist.slice(0, 30)));
+            }
+          }
+
+          window.NearNestAccount.saveProfile({ fullName, mobile, city: "Agra" });
+          window.NearNestAccount.saveAddress({ label: "Home", fullAddress, area: landmark, pincode });
+          window.NearNestCart.clear();
+          try { sessionStorage.removeItem("nearNestCart"); } catch {}
+
+          document.getElementById("checkoutContainer").innerHTML = `
+            <div class="card receipt-card">
+              <div class="receipt-icon">✓</div>
+              <h1>Booking Confirmed!</h1>
+              <p class="sub-note">Slot: <strong>${bookingDate}</strong> (${bookingTime})</p>
+              <div class="receipt-pro-list">
+                ${confirmedReceipts.map((r) => `
+                  <div style="padding:6px 0;border-bottom:1px dashed #e2d8c7;">
+                    <strong>${r.icon} ${r.category}</strong> • Order <code>#${r.booking_number}</code><br>
+                    Pro: <strong>${r.provider_name}</strong> — COD: <strong>₹${r.amount.toLocaleString("en-IN")}</strong>
+                  </div>
+                `).join("")}
+              </div>
+              <p style="font-size:15px;font-weight:700;color:#405747;">
+                Total Payable on Delivery: ₹${grandTotal.toLocaleString("en-IN")}
+              </p>
+              <a href="account.html" class="confirm-btn" style="display:inline-block;text-decoration:none;margin-top:10px;">
+                View in My Account
+              </a>
+            </div>
+          `;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

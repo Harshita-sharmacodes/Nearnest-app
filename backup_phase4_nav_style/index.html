@@ -1,0 +1,279 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NearNest | Local Services Near You</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="common-nav.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="#" class="logo">
+            <img src="images/nearnest-logo.png" alt="NearNest Logo" class="logo-image">
+        </a>
+
+        <!-- LOCATION -->
+        <label class="header-location">
+            <span class="location-icon">♧</span>
+
+            <select id="headerLocation" aria-label="Choose location">
+                <option>Sanjay Place, Agra</option>
+                <option>Dayalbagh, Agra</option>
+                <option>Kamla Nagar, Agra</option>
+                <option>Sikandra, Agra</option>
+                <option>Tajganj, Agra</option>
+            </select>
+        </label>
+
+        <!-- SEARCH BAR -->
+        <form class="header-search" id="headerSearchForm">
+            <span class="search-icon">⌕</span>
+
+            <input
+                type="search"
+                id="headerSearch"
+                placeholder="Search services or providers..."
+                aria-label="Search for services or providers">
+        </form>
+
+        
+
+    </header>
+
+    <main>
+
+        <!-- MAIN HOMEPAGE -->
+        <section class="hero-section">
+
+            <!-- LEFT SIDE -->
+            <div class="hero-left">
+
+                <p class="eyebrow">
+                    YOUR NEIGHBOURHOOD, MADE EASIER
+                </p>
+
+                
+
+                <p class="hero-description">
+                    Find trusted local professionals for everyday needs,
+                    all in one place.
+                </p>
+
+                <!-- EXPLORE SERVICES -->
+                <section class="services-box" id="services">
+
+                    <h2>Explore Services</h2>
+
+                    <p class="services-subtitle">
+                        Choose a service to get started
+                    </p>
+
+                    <div class="services-grid">
+
+                        <!-- BEAUTY & SPA -->
+                        <button class="service-card" type="button" data-service="Beauty & Spa">
+                            <span class="service-image beauty">
+                                <img src="images/beauty-spa-icon.png" alt="Beauty and Spa icon">
+                            </span>
+
+                            <span class="service-name">
+                                Beauty & Spa
+                            </span>
+                        </button>
+
+                        <!-- EDUCATION & TUTORING -->
+                        <button class="service-card" type="button" data-service="Education & Tutoring">
+                            <span class="service-image education">
+                                <img src="images/education-icon.png" alt="Education and Tutoring icon">
+                            </span>
+
+                            <span class="service-name">
+                                Education &<br> Tutoring
+                            </span>
+                        </button>
+
+                        <!-- HOUSEKEEPING -->
+                        <button class="service-card" type="button" data-service="Housekeeping">
+                            <span class="service-image housekeeping">
+                                <img src="images/housekeeping-icon.png" alt="Housekeeping icon">
+                            </span>
+
+                            <span class="service-name">
+                                Housekeeping
+                            </span>
+                        </button>
+
+                        <!-- ELECTRICAL SERVICES -->
+                        <a href="electrical.html" class="service-card" data-service="Electrical Services">
+                            <span class="service-image electrical">
+                                <img src="images/electrical-icon.png" alt="Electrical Services icon">
+                            </span>
+
+                            <span class="service-name">
+                                Electrical<br> Services
+                            </span>
+                        </a>
+
+                        <!-- PLUMBING -->
+                        <a href="plumbing.html" class="service-card" data-service="Plumbing">
+                            <span class="service-image plumbing">
+                                <img src="images/plumbing-icon.png" alt="Plumbing icon">
+                            </span>
+
+                            <span class="service-name">
+                                Plumbing
+                            </span>
+                        </a>
+
+                        <!-- TECH REPAIR SERVICES -->
+                        <a href="tech-repiar.html" class="service-card" data-service="Tech Repair Services">
+                            <span class="service-image tech">
+                                <img src="images/tech-icon.png" alt="Tech Repair Services icon">
+                            </span>
+
+                            <span class="service-name">
+                                Tech Repair<br> Services
+                            </span>
+                        </a>
+
+                    </div>
+
+                    <p class="service-message" id="serviceMessage" aria-live="polite">
+                        Select a category to explore services.
+                    </p>
+
+                </section>
+
+            </div>
+
+            <!-- RIGHT SIDE PHOTO COLLAGE -->
+            <div class="hero-right">
+
+                <!-- SPA PHOTO -->
+                <article class="photo-card spa-card">
+
+                    <img src="images/spa photo.png" alt="Beauty and Spa professional">
+
+                    <div class="photo-label">
+
+                        <span class="label-icon">✿</span>
+
+                        <div>
+                            <h3>BEAUTY & WELLNESS</h3>
+                            <p>Relax. Rejuvenate. Feel your best.</p>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- TUTOR PHOTO -->
+                <article class="photo-card tutor-card">
+
+                    <img src="images/tutor - photo.png" alt="Teacher helping a student">
+
+                    <div class="photo-label">
+
+                        <span class="label-icon">▤</span>
+
+                        <div>
+                            <h3>LEARNING AT HOME</h3>
+                            <p>Better learning. Brighter future.</p>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- TECH REPAIR PHOTO -->
+                <article class="photo-card tech-card">
+
+                    <img src="images/tech repair.png" alt="Technician repairing a laptop">
+
+                    <div class="photo-label">
+
+                        <span class="label-icon">▱</span>
+
+                        <div>
+                            <h3>TECH REPAIR</h3>
+                            <p>Fix today. Use tomorrow.</p>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- BENEFITS STRIP -->
+        <section class="benefits">
+
+            <div class="benefit-item">
+
+                <span class="benefit-icon">❀</span>
+
+                <div>
+                    <h3>Local Professionals</h3>
+                    <p>Find services around you</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- EXISTING SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabaseClient.js"></script>
+    <script src="script.js"></script>
+
+    <!-- COMMON BOTTOM NAVIGATION -->
+    <div id="nearnestCommonNav">
+
+        <button type="button" data-panel="cart">
+            🛒
+            <span>Add to Cart</span>
+            <small id="commonCartCount">0</small>
+        </button>
+
+        <button type="button" data-panel="account">
+            👤
+            <span>My Account</span>
+        </button>
+
+        <button type="button" data-panel="categories">
+            ☰
+            <span>Categories</span>
+        </button>
+
+    </div>
+
+    <!-- COMMON NAVIGATION POPUP -->
+    <div id="commonNavOverlay" hidden>
+
+        <section id="commonNavPanel">
+
+            <button type="button" id="closeCommonPanel">✕</button>
+
+            <div id="commonNavPanelContent"></div>
+
+        </section>
+
+    </div>
+
+    <!-- COMMON NAVIGATION SCRIPT -->
+    <script src="common-nav.js"></script>
+
+</body>
+</html>

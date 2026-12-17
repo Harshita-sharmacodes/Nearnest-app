@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories | NearNest</title>
+  <link rel="stylesheet" href="common-nav.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body.full-page-body {
+      background: #F5EFE5;
+      color: #1f3329;
+      margin: 0;
+      padding-bottom: 90px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .nn-list-wrap {
+      max-width: 580px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .nn-list-head {
+      margin-bottom: 18px;
+    }
+
+    .nn-list-head h1 {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      color: #405747;
+      margin: 0 0 4px;
+    }
+
+    .nn-list-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #5e6d63;
+    }
+
+    /* Full-Width Horizontal Cards (Zero empty gaps) */
+    .nn-cat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nn-row-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #ffffff;
+      border: 1px solid #e6ddd0;
+      border-radius: 18px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 4px 14px rgba(64, 87, 71, 0.05);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .nn-row-card:hover {
+      border-color: #405747;
+      box-shadow: 0 8px 22px rgba(64, 87, 71, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .nn-row-card:active {
+      transform: scale(0.98);
+    }
+
+    /* Crisp Rounded Icon Container */
+    .nn-svg-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tint-peach { background: #F6DFD2; color: #C77951; }
+    .tint-sage  { background: #DDE2D2; color: #405747; }
+    .tint-green { background: #405747; color: #F5EFE5; }
+
+    .nn-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nn-row-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .nn-row-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1f3329;
+      margin: 0;
+    }
+
+    .nn-row-tag {
+      font-size: 11px;
+      font-weight: 700;
+      background: #F5EFE5;
+      color: #405747;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .nn-row-sub {
+      font-size: 13px;
+      color: #637268;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nn-chevron {
+      color: #9aa69e;
+      font-size: 20px;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    .nn-row-card:hover .nn-chevron {
+      color: #C77951;
+      transform: translateX(3px);
+    }
+  </style>
+</head>
+<body class="full-page-body">
+
+  <header class="full-page-header">
+    <a href="index.html" class="full-page-brand">
+      Near<span class="brand-nest">Nest</span>
+    </a>
+    <a href="index.html" class="full-page-back">
+      ← Home
+    </a>
+  </header>
+
+  <main class="nn-list-wrap">
+    <div class="nn-list-head">
+      <h1>Select a Service</h1>
+      <p>Verified professionals in Agra</p>
+    </div>
+
+    <div class="nn-cat-stack">
+
+      <!-- 1. ELECTRICAL -->
+      <a href="electrical.html" class="nn-row-card">
+        <div class="nn-svg-box tint-peach">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div class="nn-row-info">
+          <div class="nn-row-title-line">
+            <h2 class="nn-row-title">Electrical</h2>
+            <span class="nn-row-tag">From ₹99</span>
+          </div>
+          <p class="nn-row-sub">Fans, switches, MCB & inverter repair</p>
+        </div>
+        <span class="nn-chevron">›</span>
+      </a>
+
+      <!-- 2. PLUMBING -->
+      <a href="plumbing.html" class="nn-row-card">
+        <div class="nn-svg-box tint-sage">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+        </div>
+        <div class="nn-row-info">
+          <div class="nn-row-title-line">
+            <h2 class="nn-row-title">Plumbing</h2>
+            <span class="nn-row-tag">From ₹99</span>
+          </div>
+          <p class="nn-row-sub">Tap leaks, blocked drains & fittings</p>
+        </div>
+        <span class="nn-chevron">›</span>
+      </a>
+
+      <!-- 3. TECH REPAIR -->
+      <a href="tech-repiar.html" class="nn-row-card">
+        <div class="nn-svg-box tint-green">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <div class="nn-row-info">
+          <div class="nn-row-title-line">
+            <h2 class="nn-row-title">Tech Repair</h2>
+            <span class="nn-row-tag">From ₹199</span>
+          </div>
+          <p class="nn-row-sub">Laptop tune-up, Wi-Fi router & printers</p>
+        </div>
+        <span class="nn-chevron">›</span>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- COMMON BOTTOM NAVIGATION -->
+  <nav id="nearnestCommonNav" aria-label="Bottom Navigation"></nav>
+
+  <!-- ENGINE SCRIPT -->
+  <script src="common-nav.js"></script>
+</body>
+</html>
